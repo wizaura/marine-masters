@@ -1,7 +1,7 @@
 import Hero from "@/components/categories/Hero";
 import { getCategories } from "@/sanity/lib/getCategories";
 import { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
     title: "Engine Parts & Ship Machinery Categories",
@@ -51,86 +51,77 @@ export default async function CategoriesPage() {
     const categories = await getCategories();
     return (
         <>
-            <Script
+            <JsonLd
                 id="collection-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "CollectionPage",
+                    "@type": "CollectionPage",
 
+                    "@id":
+                        "https://shipsparesworldwide.com/categories/#collection",
+
+                    name: "Engine Parts & Ship Machinery Categories",
+
+                    url: "https://shipsparesworldwide.com/categories",
+
+                    isPartOf: {
                         "@id":
-                            "https://shipsparesworldwide.com/categories/#collection",
+                            "https://shipsparesworldwide.com/#website",
+                    },
 
-                        name: "Engine Parts & Ship Machinery Categories",
-
-                        url: "https://shipsparesworldwide.com/categories",
-
-                        isPartOf: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#website",
-                        },
-
-                        about: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
-                    }),
+                    about: {
+                        "@id":
+                            "https://shipsparesworldwide.com/#organization",
+                    },
                 }}
             />
 
-            <Script
+            <JsonLd
                 id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "BreadcrumbList",
+                    "@type": "BreadcrumbList",
 
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Home",
-                                item: "https://shipsparesworldwide.com",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: "Categories",
-                                item:
-                                    "https://shipsparesworldwide.com/categories",
-                            },
-                        ],
-                    }),
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+                            name: "Home",
+                            item: "https://shipsparesworldwide.com",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: "Categories",
+                            item:
+                                "https://shipsparesworldwide.com/categories",
+                        },
+                    ],
                 }}
             />
 
-            <Script
+            <JsonLd
                 id="itemlist-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "ItemList",
+                    "@type": "ItemList",
 
-                        name: "Marine Masters Categories",
+                    name: "Marine Masters Categories",
 
-                        itemListElement: categories.map(
-                            (category: any, index: number) => ({
-                                "@type": "ListItem",
+                    itemListElement: categories.map(
+                        (category: any, index: number) => ({
+                            "@type": "ListItem",
 
-                                position: index + 1,
+                            position: index + 1,
 
-                                name: category.title,
+                            name: category.title,
 
-                                url: `https://shipsparesworldwide.com/categories/${category.slug.current}`,
-                            })
-                        ),
-                    }),
+                            url: `https://shipsparesworldwide.com/categories/${category.slug.current}`,
+                        })
+                    ),
                 }}
             />
             <div>

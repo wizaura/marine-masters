@@ -8,7 +8,8 @@ import { getMachineryBrandBySlug } from "@/sanity/lib/getMachineryBrandBySlug";
 import CTA from "@/components/ui/CTA";
 import { urlFor } from "@/sanity/lib/image";
 import { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
+import { joinBrandAndType, metaDescription } from "@/lib/seo";
 
 export async function generateMetadata({
     params,
@@ -28,12 +29,16 @@ export async function generateMetadata({
             ? urlFor(model.brand.logo).width(1600).url()
             : "/og-image.jpg";
 
-        return {
-            title: `${model.name} Engine Parts | Marine Masters`,
+        const title = `${joinBrandAndType(model.brand?.name ?? "", model.name).trim()} Engine Spare Parts`;
 
-            description:
-                model.description ??
-                `Browse genuine, OEM and replacement spare parts for ${model.name} supplied worldwide.`,
+        const description = metaDescription(
+            `Genuine, OEM and reconditioned ${title}: pistons, liners, bearings, valves and more. Worldwide delivery. Request a quote.`
+        );
+
+        return {
+            title,
+
+            description,
 
             alternates: {
                 canonical: `/categories/engine-parts/${itemSlug}/${subItemSlug}`,
@@ -42,11 +47,9 @@ export async function generateMetadata({
             openGraph: {
                 type: "website",
 
-                title: `${model.name} Engine Parts`,
+                title,
 
-                description:
-                    model.description ??
-                    `Worldwide supplier of ${model.name} engine spare parts.`,
+                description,
 
                 url: `https://shipsparesworldwide.com/categories/engine-parts/${itemSlug}/${subItemSlug}`,
 
@@ -62,11 +65,9 @@ export async function generateMetadata({
             twitter: {
                 card: "summary_large_image",
 
-                title: `${model.name} Engine Parts`,
+                title,
 
-                description:
-                    model.description ??
-                    `Worldwide supplier of ${model.name} engine spare parts.`,
+                description,
 
                 images: [image],
             },
@@ -90,11 +91,16 @@ export async function generateMetadata({
         ? urlFor(brand.logo).width(1600).url()
         : "/og-image.jpg";
 
-    return {
-        title: `${brand.name} | Marine Masters`,
+    const title = joinBrandAndType(brand.name, brand.machineryType?.title);
 
-        description:
-            `Worldwide supplier of ${brand.name} ${brand.machineryType.title} and related ship machinery components.`,
+    const description = metaDescription(
+        `Genuine and reconditioned ${title} and spare parts for ships. Find your model and request a quote for worldwide delivery.`
+    );
+
+    return {
+        title,
+
+        description,
 
         alternates: {
             canonical: `/categories/machinery/${itemSlug}/${subItemSlug}`,
@@ -103,9 +109,9 @@ export async function generateMetadata({
         openGraph: {
             type: "website",
 
-            title: brand.name,
+            title,
 
-            description: brand.description,
+            description,
 
             url: `https://shipsparesworldwide.com/categories/machinery/${itemSlug}/${subItemSlug}`,
 
@@ -121,9 +127,9 @@ export async function generateMetadata({
         twitter: {
             card: "summary_large_image",
 
-            title: brand.name,
+            title,
 
-            description: brand.description,
+            description,
 
             images: [image],
         },
@@ -180,117 +186,108 @@ export default async function CategorySubItemPage({
 
         return (
             <>
-                <Script
+                <JsonLd
                     id="webpage-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "WebPage",
+                    data={{
+                        "@context": "https://schema.org",
+                        "@type": "WebPage",
 
-                            "@id": `${currentUrl}#webpage`,
+                        "@id": `${currentUrl}#webpage`,
 
-                            name: title,
-                            url: currentUrl,
-                            description,
-                            inLanguage: "en",
+                        name: title,
+                        url: currentUrl,
+                        description,
+                        inLanguage: "en",
 
-                            isPartOf: {
-                                "@id": "https://shipsparesworldwide.com/#website",
-                            },
+                        isPartOf: {
+                            "@id": "https://shipsparesworldwide.com/#website",
+                        },
 
-                            about: {
-                                "@id": "https://shipsparesworldwide.com/#organization",
-                            },
+                        about: {
+                            "@id": "https://shipsparesworldwide.com/#organization",
+                        },
 
-                            publisher: {
-                                "@id": "https://shipsparesworldwide.com/#organization",
-                            },
+                        publisher: {
+                            "@id": "https://shipsparesworldwide.com/#organization",
+                        },
 
-                            primaryImageOfPage: {
-                                "@type": "ImageObject",
-                                url: image,
-                            },
+                        primaryImageOfPage: {
+                            "@type": "ImageObject",
+                            url: image,
+                        },
 
-                            mainEntity: {
-                                "@id": `${currentUrl}#definedterm`,
-                            },
-
-                            breadcrumb: {
-                                "@id": `${currentUrl}#breadcrumb`,
-                            },
-                        }),
-                    }}
-                />
-
-                <Script
-                    id="breadcrumb-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "BreadcrumbList",
-
-                            "@id": `${currentUrl}#breadcrumb`,
-
-                            itemListElement: [
-                                {
-                                    "@type": "ListItem",
-                                    position: 1,
-                                    name: "Home",
-                                    item: "https://shipsparesworldwide.com",
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 2,
-                                    name: "Categories",
-                                    item: "https://shipsparesworldwide.com/categories",
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 3,
-                                    name: "Engine Parts",
-                                    item: "https://shipsparesworldwide.com/categories/engine-parts",
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 4,
-                                    name: model.brand.name,
-                                    item: `https://shipsparesworldwide.com/categories/engine-parts/${model.brand.slug.current}`,
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 5,
-                                    name: model.name,
-                                    item: currentUrl,
-                                },
-                            ],
-                        }),
-                    }}
-                />
-
-                <Script
-                    id="definedterm-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "DefinedTerm",
-
+                        mainEntity: {
                             "@id": `${currentUrl}#definedterm`,
+                        },
 
-                            name: model.name,
+                        breadcrumb: {
+                            "@id": `${currentUrl}#breadcrumb`,
+                        },
+                    }}
+                />
 
-                            termCode: model.slug.current,
+                <JsonLd
+                    id="breadcrumb-schema"
+                    data={{
+                        "@context": "https://schema.org",
+                        "@type": "BreadcrumbList",
 
-                            description,
+                        "@id": `${currentUrl}#breadcrumb`,
 
-                            url: currentUrl,
-
-                            inDefinedTermSet: {
-                                "@id": "https://shipsparesworldwide.com/categories",
+                        itemListElement: [
+                            {
+                                "@type": "ListItem",
+                                position: 1,
+                                name: "Home",
+                                item: "https://shipsparesworldwide.com",
                             },
-                        }),
+                            {
+                                "@type": "ListItem",
+                                position: 2,
+                                name: "Categories",
+                                item: "https://shipsparesworldwide.com/categories",
+                            },
+                            {
+                                "@type": "ListItem",
+                                position: 3,
+                                name: "Engine Parts",
+                                item: "https://shipsparesworldwide.com/categories/engine-parts",
+                            },
+                            {
+                                "@type": "ListItem",
+                                position: 4,
+                                name: model.brand.name,
+                                item: `https://shipsparesworldwide.com/categories/engine-parts/${model.brand.slug.current}`,
+                            },
+                            {
+                                "@type": "ListItem",
+                                position: 5,
+                                name: model.name,
+                                item: currentUrl,
+                            },
+                        ],
+                    }}
+                />
+
+                <JsonLd
+                    id="definedterm-schema"
+                    data={{
+                        "@context": "https://schema.org",
+                        "@type": "DefinedTerm",
+
+                        "@id": `${currentUrl}#definedterm`,
+
+                        name: model.name,
+
+                        termCode: model.slug.current,
+
+                        description,
+
+                        url: currentUrl,
+
+                        inDefinedTermSet: {
+                            "@id": "https://shipsparesworldwide.com/categories",
+                        },
                     }}
                 />
 
@@ -332,120 +329,111 @@ export default async function CategorySubItemPage({
 
         return (
             <>
-                <Script
+                <JsonLd
                     id="webpage-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "WebPage",
+                    data={{
+                        "@context": "https://schema.org",
+                        "@type": "WebPage",
 
-                            "@id": `${currentUrl}#webpage`,
+                        "@id": `${currentUrl}#webpage`,
 
-                            name: title,
+                        name: title,
 
-                            url: currentUrl,
+                        url: currentUrl,
 
-                            description,
+                        description,
 
-                            inLanguage: "en",
+                        inLanguage: "en",
 
-                            isPartOf: {
-                                "@id": "https://shipsparesworldwide.com/#website",
-                            },
+                        isPartOf: {
+                            "@id": "https://shipsparesworldwide.com/#website",
+                        },
 
-                            about: {
-                                "@id": "https://shipsparesworldwide.com/#organization",
-                            },
+                        about: {
+                            "@id": "https://shipsparesworldwide.com/#organization",
+                        },
 
-                            publisher: {
-                                "@id": "https://shipsparesworldwide.com/#organization",
-                            },
+                        publisher: {
+                            "@id": "https://shipsparesworldwide.com/#organization",
+                        },
 
-                            primaryImageOfPage: {
-                                "@type": "ImageObject",
-                                url: image,
-                            },
+                        primaryImageOfPage: {
+                            "@type": "ImageObject",
+                            url: image,
+                        },
 
-                            mainEntity: {
-                                "@id": `${currentUrl}#definedterm`,
-                            },
-
-                            breadcrumb: {
-                                "@id": `${currentUrl}#breadcrumb`,
-                            },
-                        }),
-                    }}
-                />
-
-                <Script
-                    id="breadcrumb-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "BreadcrumbList",
-
-                            "@id": `${currentUrl}#breadcrumb`,
-
-                            itemListElement: [
-                                {
-                                    "@type": "ListItem",
-                                    position: 1,
-                                    name: "Home",
-                                    item: "https://shipsparesworldwide.com",
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 2,
-                                    name: "Categories",
-                                    item: "https://shipsparesworldwide.com/categories",
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 3,
-                                    name: "Machinery",
-                                    item: "https://shipsparesworldwide.com/categories/machinery",
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 4,
-                                    name: brand.machineryType.title,
-                                    item: `https://shipsparesworldwide.com/categories/machinery/${brand.machineryType.slug.current}`,
-                                },
-                                {
-                                    "@type": "ListItem",
-                                    position: 5,
-                                    name: brand.name,
-                                    item: currentUrl,
-                                },
-                            ],
-                        }),
-                    }}
-                />
-
-                <Script
-                    id="definedterm-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "DefinedTerm",
-
+                        mainEntity: {
                             "@id": `${currentUrl}#definedterm`,
+                        },
 
-                            name: brand.name,
+                        breadcrumb: {
+                            "@id": `${currentUrl}#breadcrumb`,
+                        },
+                    }}
+                />
 
-                            termCode: brand.slug.current,
+                <JsonLd
+                    id="breadcrumb-schema"
+                    data={{
+                        "@context": "https://schema.org",
+                        "@type": "BreadcrumbList",
 
-                            description,
+                        "@id": `${currentUrl}#breadcrumb`,
 
-                            url: currentUrl,
-
-                            inDefinedTermSet: {
-                                "@id": "https://shipsparesworldwide.com/categories",
+                        itemListElement: [
+                            {
+                                "@type": "ListItem",
+                                position: 1,
+                                name: "Home",
+                                item: "https://shipsparesworldwide.com",
                             },
-                        }),
+                            {
+                                "@type": "ListItem",
+                                position: 2,
+                                name: "Categories",
+                                item: "https://shipsparesworldwide.com/categories",
+                            },
+                            {
+                                "@type": "ListItem",
+                                position: 3,
+                                name: "Machinery",
+                                item: "https://shipsparesworldwide.com/categories/machinery",
+                            },
+                            {
+                                "@type": "ListItem",
+                                position: 4,
+                                name: brand.machineryType.title,
+                                item: `https://shipsparesworldwide.com/categories/machinery/${brand.machineryType.slug.current}`,
+                            },
+                            {
+                                "@type": "ListItem",
+                                position: 5,
+                                name: brand.name,
+                                item: currentUrl,
+                            },
+                        ],
+                    }}
+                />
+
+                <JsonLd
+                    id="definedterm-schema"
+                    data={{
+                        "@context": "https://schema.org",
+                        "@type": "DefinedTerm",
+
+                        "@id": `${currentUrl}#definedterm`,
+
+                        name: brand.name,
+
+                        termCode: brand.slug.current,
+
+                        description,
+
+                        url: currentUrl,
+
+                        inDefinedTermSet: {
+                            "@id": "https://shipsparesworldwide.com/categories",
+                        },
                     }}
                 />
 

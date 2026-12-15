@@ -2,7 +2,7 @@ import Hero from "@/components/blogs/Hero";
 import { getBlogs } from "@/sanity/lib/getBlogs";
 
 import type { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
     title: "Marine Engineering Blogs & Industry Insights",
@@ -69,109 +69,97 @@ export default async function BlogsPage({
 
     return (
         <>
-            <Script
+            <JsonLd
                 id="collection-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "CollectionPage",
+                    "@type": "CollectionPage",
 
-                        "@id": "https://shipsparesworldwide.com/blogs/#collection",
+                    "@id": "https://shipsparesworldwide.com/blogs/#collection",
 
-                        name: "Marine Masters Blog",
+                    name: "Marine Masters Blog",
 
-                        url: "https://shipsparesworldwide.com/blogs",
+                    url: "https://shipsparesworldwide.com/blogs",
 
-                        inLanguage: "en",
+                    inLanguage: "en",
 
-                        description:
-                            "Marine engineering articles, ship machinery insights, engine parts, OEM components, maintenance guides, and maritime industry news.",
+                    description:
+                        "Marine engineering articles, ship machinery insights, engine parts, OEM components, maintenance guides, and maritime industry news.",
 
-                        isPartOf: {
-                            "@id": "https://shipsparesworldwide.com/#website",
-                        },
+                    isPartOf: {
+                        "@id": "https://shipsparesworldwide.com/#website",
+                    },
 
-                        about: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                        },
-                    }),
+                    about: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
                 }}
             />
-            <Script
+            <JsonLd
                 id="blog-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "Blog",
+                    "@type": "Blog",
 
-                        "@id": "https://shipsparesworldwide.com/blogs/#blog",
+                    "@id": "https://shipsparesworldwide.com/blogs/#blog",
 
-                        name: "Marine Masters Blog",
+                    name: "Marine Masters Blog",
 
-                        url: "https://shipsparesworldwide.com/blogs",
+                    url: "https://shipsparesworldwide.com/blogs",
 
-                        description:
-                            "Technical articles and industry insights covering engine parts, ship machinery, marine equipment, maintenance, OEM components, and maritime logistics.",
+                    description:
+                        "Technical articles and industry insights covering engine parts, ship machinery, marine equipment, maintenance, OEM components, and maritime logistics.",
 
-                        publisher: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                        },
+                    publisher: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        inLanguage: "en",
-                    }),
+                    inLanguage: "en",
                 }}
             />
-            <Script
+            <JsonLd
                 id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "BreadcrumbList",
+                    "@type": "BreadcrumbList",
 
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Home",
-                                item: "https://shipsparesworldwide.com",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: "Blogs",
-                                item: "https://shipsparesworldwide.com/blogs",
-                            },
-                        ],
-                    }),
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+                            name: "Home",
+                            item: "https://shipsparesworldwide.com",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: "Blogs",
+                            item: "https://shipsparesworldwide.com/blogs",
+                        },
+                    ],
                 }}
             />
-            <Script
+            <JsonLd
                 id="blog-list-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "ItemList",
+                    "@type": "ItemList",
 
-                        name: "Latest Marine Masters Articles",
+                    name: "Latest Marine Masters Articles",
 
-                        itemListElement: blogs.map((blog: any, index: number) => ({
-                            "@type": "ListItem",
+                    itemListElement: blogs.map((blog: any, index: number) => ({
+                        "@type": "ListItem",
 
-                            position: index + 1,
+                        position: index + 1,
 
-                            url: `https://shipsparesworldwide.com/blogs/${blog.slug.current}`,
+                        url: `https://shipsparesworldwide.com/blogs/${blog.slug.current}`,
 
-                            name: blog.title,
-                        })),
-                    }),
+                        name: blog.title,
+                    })),
                 }}
             />
             <Hero

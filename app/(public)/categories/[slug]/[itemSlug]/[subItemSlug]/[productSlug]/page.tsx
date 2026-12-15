@@ -5,7 +5,8 @@ import { getMachineryProduct } from "@/sanity/lib/getMachineryProducts";
 import CTA from "@/components/ui/CTA";
 import type { Metadata } from "next";
 import { urlFor } from "@/sanity/lib/image";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
+import { getManufacturerName, metaDescription, toPlainText } from "@/lib/seo";
 
 export async function generateMetadata({
     params,
@@ -40,13 +41,15 @@ export async function generateMetadata({
         ? urlFor(product.image).width(1600).url()
         : "/og-image.jpg";
 
-    return {
-        title: `${product.title} | Marine Masters`,
+    const description = metaDescription(
+        product.shortDescription ?? product.description,
+        `Worldwide supplier of ${product.title}.`
+    );
 
-        description:
-            product.shortDescription ??
-            product.description ??
-            `Worldwide supplier of ${product.title}.`,
+    return {
+        title: product.title,
+
+        description,
 
         alternates: {
             canonical:
@@ -60,9 +63,7 @@ export async function generateMetadata({
 
             title: product.title,
 
-            description:
-                product.shortDescription ??
-                product.description,
+            description,
 
             url:
                 slug === "engine-parts"
@@ -83,9 +84,7 @@ export async function generateMetadata({
 
             title: product.title,
 
-            description:
-                product.shortDescription ??
-                product.description,
+            description,
 
             images: [image],
         },
@@ -146,8 +145,7 @@ export default async function ProductDetailPage({
     const title = product.title;
 
     const description =
-        product.shortDescription ??
-        product.description ??
+        toPlainText(product.shortDescription ?? product.description) ||
         `Worldwide supplier of ${product.title}.`;
 
     const image = product.image
@@ -159,188 +157,195 @@ export default async function ProductDetailPage({
         product.machineryType?.title ??
         "";
 
-    const brand =
+    const manufacturer = getManufacturerName(
         product.engineModel?.brand?.name ??
-        product.machineryBrand?.name ??
-        "";
+        product.machineryBrand?.name
+    );
 
     return (
         <>
-            <Script
+            <JsonLd
                 id="product-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "Product",
+                    "@type": "Product",
 
-                        "@id": `${currentUrl}#product`,
+                    "@id": `${currentUrl}#product`,
 
-                        name: title,
+                    name: title,
 
-                        description,
+                    description,
 
-                        image: [image],
+                    image: [image],
 
-                        url: currentUrl,
+                    url: currentUrl,
 
-                        sku: product.slug.current,
+                    sku: product.slug.current,
 
-                        category,
+                    category,
 
+                    ...(manufacturer && {
                         brand: {
                             "@type": "Brand",
-                            name: brand,
+                            name: manufacturer,
                         },
 
                         manufacturer: {
                             "@type": "Organization",
-                            "@id": "https://shipsparesworldwide.com/#organization",
+                            name: manufacturer,
                         },
-
-                        additionalProperty: [
-                            {
-                                "@type": "PropertyValue",
-
-                                name: "Condition",
-
-                                value: product.condition,
-                            },
-                        ],
                     }),
-                }}
-            />
-            <Script
-                id="webpage-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
 
-                        "@type": "WebPage",
-
-                        "@id": `${currentUrl}#webpage`,
-
-                        name: title,
+                    offers: {
+                        "@type": "Offer",
 
                         url: currentUrl,
 
-                        description,
-
-                        inLanguage: "en",
-
-                        mainEntity: {
-                            "@id": `${currentUrl}#product`,
-                        },
-
-                        isPartOf: {
-                            "@id": "https://shipsparesworldwide.com/#website",
-                        },
-
-                        about: {
+                        seller: {
                             "@id": "https://shipsparesworldwide.com/#organization",
                         },
 
-                        publisher: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                        },
+                        ...(product.condition === "reconditioned" && {
+                            itemCondition: "https://schema.org/RefurbishedCondition",
+                        }),
+                    },
 
-                        primaryImageOfPage: {
-                            "@type": "ImageObject",
-                            url: image,
+                    additionalProperty: [
+                        {
+                            "@type": "PropertyValue",
+
+                            name: "Condition",
+
+                            value: product.condition,
                         },
-                    }),
+                    ],
                 }}
             />
-            <Script
+            <JsonLd
+                id="webpage-schema"
+                data={{
+                    "@context": "https://schema.org",
+
+                    "@type": "WebPage",
+
+                    "@id": `${currentUrl}#webpage`,
+
+                    name: title,
+
+                    url: currentUrl,
+
+                    description,
+
+                    inLanguage: "en",
+
+                    mainEntity: {
+                        "@id": `${currentUrl}#product`,
+                    },
+
+                    isPartOf: {
+                        "@id": "https://shipsparesworldwide.com/#website",
+                    },
+
+                    about: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
+
+                    publisher: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
+
+                    primaryImageOfPage: {
+                        "@type": "ImageObject",
+                        url: image,
+                    },
+                }}
+            />
+            <JsonLd
                 id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "BreadcrumbList",
+                    "@type": "BreadcrumbList",
 
-                        itemListElement:
-                            slug === "engine-parts"
-                                ? [
-                                    {
-                                        "@type": "ListItem",
-                                        position: 1,
-                                        name: "Home",
-                                        item: "https://shipsparesworldwide.com",
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 2,
-                                        name: "Categories",
-                                        item: "https://shipsparesworldwide.com/categories",
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 3,
-                                        name: "Engine Parts",
-                                        item: "https://shipsparesworldwide.com/categories/engine-parts",
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 4,
-                                        name: product.engineModel.brand.name,
-                                        item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel.brand.slug.current}`,
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 5,
-                                        name: product.engineModel.name,
-                                        item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel.brand.slug.current}/${product.engineModel.slug.current}`,
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 6,
-                                        name: product.title,
-                                        item: currentUrl,
-                                    },
-                                ]
-                                : [
-                                    {
-                                        "@type": "ListItem",
-                                        position: 1,
-                                        name: "Home",
-                                        item: "https://shipsparesworldwide.com",
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 2,
-                                        name: "Categories",
-                                        item: "https://shipsparesworldwide.com/categories",
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 3,
-                                        name: "Machinery",
-                                        item: "https://shipsparesworldwide.com/categories/machinery",
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 4,
-                                        name: product.machineryType.title,
-                                        item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType.slug.current}`,
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 5,
-                                        name: product.machineryBrand.name,
-                                        item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType.slug.current}/${product.machineryBrand.slug.current}`,
-                                    },
-                                    {
-                                        "@type": "ListItem",
-                                        position: 6,
-                                        name: product.title,
-                                        item: currentUrl,
-                                    },
-                                ],
-                    }),
+                    itemListElement:
+                        slug === "engine-parts"
+                            ? [
+                                {
+                                    "@type": "ListItem",
+                                    position: 1,
+                                    name: "Home",
+                                    item: "https://shipsparesworldwide.com",
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 2,
+                                    name: "Categories",
+                                    item: "https://shipsparesworldwide.com/categories",
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 3,
+                                    name: "Engine Parts",
+                                    item: "https://shipsparesworldwide.com/categories/engine-parts",
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 4,
+                                    name: product.engineModel.brand.name,
+                                    item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel.brand.slug.current}`,
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 5,
+                                    name: product.engineModel.name,
+                                    item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel.brand.slug.current}/${product.engineModel.slug.current}`,
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 6,
+                                    name: product.title,
+                                    item: currentUrl,
+                                },
+                            ]
+                            : [
+                                {
+                                    "@type": "ListItem",
+                                    position: 1,
+                                    name: "Home",
+                                    item: "https://shipsparesworldwide.com",
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 2,
+                                    name: "Categories",
+                                    item: "https://shipsparesworldwide.com/categories",
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 3,
+                                    name: "Machinery",
+                                    item: "https://shipsparesworldwide.com/categories/machinery",
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 4,
+                                    name: product.machineryType.title,
+                                    item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType.slug.current}`,
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 5,
+                                    name: product.machineryBrand.name,
+                                    item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType.slug.current}/${product.machineryBrand.slug.current}`,
+                                },
+                                {
+                                    "@type": "ListItem",
+                                    position: 6,
+                                    name: product.title,
+                                    item: currentUrl,
+                                },
+                            ],
                 }}
             />
             <>

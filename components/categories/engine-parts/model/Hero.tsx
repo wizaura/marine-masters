@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { joinBrandAndType } from "@/lib/seo";
 import { urlFor } from "@/sanity/lib/image";
 
 export default function EngineModelHero({
@@ -6,7 +7,6 @@ export default function EngineModelHero({
 }: {
     model: any;
 }) {
-    console.log(model, 'sw')
     return (
         <section className="relative p-3">
             <div className="relative h-[75vh] overflow-hidden rounded-[48px]">
@@ -35,7 +35,7 @@ export default function EngineModelHero({
                                 md:text-7xl
                             "
                         >
-                            {model.name}
+                            {joinBrandAndType(model.brand?.name ?? "", model.name).trim()} Engine Spare Parts
                         </h1>
 
                     </div>

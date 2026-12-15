@@ -36,7 +36,7 @@ export default function ContactInfoSection() {
                             Contact Information
                         </p>
 
-                        <h2
+                        <h1
                             className="
                                 mt-6
                                 text-3xl
@@ -47,7 +47,7 @@ export default function ContactInfoSection() {
                         >
                             Get in touch with our
                             marine supply team.
-                        </h2>
+                        </h1>
 
                         <div className="mt-12 space-y-8">
 

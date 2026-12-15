@@ -13,6 +13,49 @@ import { countries } from "@/lib/countries";
 
 const BASE_URL = "https://shipsparesworldwide.com";
 
+// Rebuild hourly so new Sanity content is listed without a deploy.
+export const revalidate = 3600;
+
+// Pages whose content lives in code: update the date when the content changes.
+const CONTENT_UPDATED = {
+    about: "2026-08-07",
+    supply: "2026-07-31",
+    contact: "2026-11-20",
+    locations: "2026-09-30",
+};
+
+const VALID_PATH = /^[\w\-./~%]+$/;
+
+/** Drops URLs with missing or malformed slugs and keeps the newest of any duplicates. */
+function cleanEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+    const byUrl = new Map<string, MetadataRoute.Sitemap[number]>();
+
+    for (const entry of entries) {
+        const segments = entry.url.slice(BASE_URL.length).split("/").slice(1);
+
+        const isValid = segments.every(
+            (segment) =>
+                VALID_PATH.test(segment) &&
+                segment !== "null" &&
+                segment !== "undefined"
+        );
+
+        if (!isValid) continue;
+
+        const existing = byUrl.get(entry.url);
+
+        if (!existing || (entry.lastModified ?? "") > (existing.lastModified ?? "")) {
+            byUrl.set(entry.url, entry);
+        }
+    }
+
+    return [...byUrl.values()];
+}
+
+function latestUpdate(...groups: { _updatedAt: string }[][]): string | undefined {
+    return groups.flat().map((doc) => doc._updatedAt).sort().at(-1);
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const [
@@ -38,37 +81,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const staticPages: MetadataRoute.Sitemap = [
         {
             url: BASE_URL,
-            lastModified: new Date(),
+            lastModified: latestUpdate(blogs, categories),
             changeFrequency: "weekly",
             priority: 1,
         },
         {
             url: `${BASE_URL}/about`,
-            lastModified: new Date(),
+            lastModified: CONTENT_UPDATED.about,
             changeFrequency: "monthly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/categories`,
-            lastModified: new Date(),
+            lastModified: latestUpdate(categories),
             changeFrequency: "weekly",
             priority: 0.95,
         },
         {
             url: `${BASE_URL}/categories/supply`,
-            lastModified: new Date(),
+            lastModified: CONTENT_UPDATED.supply,
             changeFrequency: "monthly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/blogs`,
-            lastModified: new Date(),
+            lastModified: latestUpdate(blogs),
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
             url: `${BASE_URL}/contact`,
-            lastModified: new Date(),
+            lastModified: CONTENT_UPDATED.contact,
             changeFrequency: "yearly",
             priority: 0.7,
         },
@@ -132,19 +175,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const regionUrls = Object.values(regions).map((region) => ({
         url: `${BASE_URL}/regions/${region.slug}`,
-        lastModified: new Date(),
+        lastModified: CONTENT_UPDATED.locations,
         changeFrequency: "monthly" as const,
         priority: 0.85,
     }));
 
     const countryUrls = Object.values(countries).map((country) => ({
         url: `${BASE_URL}/countries/${country.slug}`,
-        lastModified: new Date(),
+        lastModified: CONTENT_UPDATED.locations,
         changeFrequency: "monthly" as const,
         priority: 0.85,
     }));
 
-    return [
+    return cleanEntries([
         ...staticPages,
         ...categoryPages,
         ...blogPages,
@@ -156,5 +199,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...machineryProductPages,
         ...regionUrls,
         ...countryUrls,
-    ];
+    ]);
 }

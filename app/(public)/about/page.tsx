@@ -1,7 +1,7 @@
 import AboutInsights from "@/components/about/AboutInsight";
 import Hero from "@/components/about/Hero";
 import { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 
 const faqs = [
     {
@@ -37,7 +37,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-    title: "About Marine Masters",
+    title: { absolute: "About Marine Masters" },
 
     description:
         "Learn about Marine Masters, our worldwide supply network, expertise in engine parts and ship machinery, and commitment to delivering genuine OEM and reconditioned components.",
@@ -83,102 +83,93 @@ export const metadata: Metadata = {
 export default function About() {
     return (
         <>
-            <Script
+            <JsonLd
                 id="about-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "AboutPage",
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "AboutPage",
 
-                        name: "About Marine Masters",
+                    name: "About Marine Masters",
 
-                        inLanguage: "en",
+                    inLanguage: "en",
 
-                        url:
-                            "https://shipsparesworldwide.com/about",
+                    url:
+                        "https://shipsparesworldwide.com/about",
 
-                        description:
-                            "Learn about Marine Masters, a trusted worldwide supplier of engine parts, ship machinery, OEM components, and industrial marine equipment. Discover our commitment to quality, reliable sourcing, and global logistics solutions for the maritime industry.",
+                    description:
+                        "Learn about Marine Masters, a trusted worldwide supplier of engine parts, ship machinery, OEM components, and industrial marine equipment. Discover our commitment to quality, reliable sourcing, and global logistics solutions for the maritime industry.",
 
-                        isPartOf: {
-                            "@type": "WebSite",
-                            "@id": "https://shipsparesworldwide.com/#website",
-                            name: "Marine Masters",
-                            url: "https://shipsparesworldwide.com",
-                        },
+                    isPartOf: {
+                        "@type": "WebSite",
+                        "@id": "https://shipsparesworldwide.com/#website",
+                        name: "Marine Masters",
+                        url: "https://shipsparesworldwide.com",
+                    },
 
-                        about: {
-                            "@type": "Organization",
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                            name: "Marine Masters",
-                            url: "https://shipsparesworldwide.com",
-                        },
+                    about: {
+                        "@type": "Organization",
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                        name: "Marine Masters",
+                        url: "https://shipsparesworldwide.com",
+                    },
 
-                        publisher: {
-                            "@type": "Organization",
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                            name: "Marine Masters",
-                            url: "https://shipsparesworldwide.com",
-                        },
+                    publisher: {
+                        "@type": "Organization",
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                        name: "Marine Masters",
+                        url: "https://shipsparesworldwide.com",
+                    },
 
-                        primaryImageOfPage: {
-                            "@type": "ImageObject",
-                            url: "https://shipsparesworldwide.com/about-hero-2.webp",
-                        },
+                    primaryImageOfPage: {
+                        "@type": "ImageObject",
+                        url: "https://shipsparesworldwide.com/about-hero-2.webp",
+                    },
 
-                        mainEntity: {
-                            "@type": "Organization",
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                            name: "Marine Masters",
-                        },
-                    }),
+                    mainEntity: {
+                        "@type": "Organization",
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                        name: "Marine Masters",
+                    },
                 }}
             />
-            <Script
+            <JsonLd
                 id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "BreadcrumbList",
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
 
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Home",
-                                item: "https://shipsparesworldwide.com",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: "About",
-                                item: "https://shipsparesworldwide.com/about",
-                            },
-                        ],
-                    }),
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+                            name: "Home",
+                            item: "https://shipsparesworldwide.com",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: "About",
+                            item: "https://shipsparesworldwide.com/about",
+                        },
+                    ],
                 }}
             />
-            <Script
+            <JsonLd
                 id="faq-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "FAQPage",
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
 
-                        mainEntity: faqs.map((faq) => ({
-                            "@type": "Question",
+                    mainEntity: faqs.map((faq) => ({
+                        "@type": "Question",
 
-                            name: faq.question,
+                        name: faq.question,
 
-                            acceptedAnswer: {
-                                "@type": "Answer",
-                                text: faq.answer,
-                            },
-                        })),
-                    }),
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: faq.answer,
+                        },
+                    })),
                 }}
             />
             <div>

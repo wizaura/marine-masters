@@ -6,11 +6,10 @@ import SupportedBrands from "@/components/categories/supply/SupportedBrands";
 import MachineryCategories from "@/components/categories/supply/MachineryCategories";
 import { getEngineBrands } from "@/sanity/lib/getEngineBrands";
 import type { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-    title:
-        "Worldwide Ship Supply Services | Marine Masters",
+    title: "Worldwide Ship Supply Services",
 
     description:
         "Marine Masters provides worldwide ship supply services including engine spare parts, ship machinery, technical procurement, OEM components, emergency sourcing, and global marine logistics.",
@@ -64,143 +63,134 @@ export default async function ShipSupplyPage() {
 
     return (
         <>
-            <Script
+            <JsonLd
                 id="webpage-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "WebPage",
+                    "@type": "WebPage",
 
+                    "@id":
+                        "https://shipsparesworldwide.com/categories/supply#webpage",
+
+                    name:
+                        "Worldwide Ship Supply Services",
+
+                    url:
+                        "https://shipsparesworldwide.com/categories/supply",
+
+                    description:
+                        "Worldwide ship supply services including marine engine spare parts, ship machinery, OEM sourcing and logistics.",
+
+                    inLanguage: "en",
+
+                    isPartOf: {
                         "@id":
-                            "https://shipsparesworldwide.com/categories/supply#webpage",
+                            "https://shipsparesworldwide.com/#website",
+                    },
 
-                        name:
-                            "Worldwide Ship Supply Services",
+                    about: {
+                        "@id":
+                            "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        url:
-                            "https://shipsparesworldwide.com/categories/supply",
+                    publisher: {
+                        "@id":
+                            "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        description:
-                            "Worldwide ship supply services including marine engine spare parts, ship machinery, OEM sourcing and logistics.",
-
-                        inLanguage: "en",
-
-                        isPartOf: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#website",
-                        },
-
-                        about: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
-
-                        publisher: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
-
-                        breadcrumb: {
-                            "@id":
-                                "https://shipsparesworldwide.com/categories/supply#breadcrumb",
-                        },
-                    }),
-                }}
-            />
-            <Script
-                id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-
-                        "@type": "BreadcrumbList",
-
+                    breadcrumb: {
                         "@id":
                             "https://shipsparesworldwide.com/categories/supply#breadcrumb",
-
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-
-                                name: "Home",
-
-                                item:
-                                    "https://shipsparesworldwide.com",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-
-                                name: "Categories",
-
-                                item:
-                                    "https://shipsparesworldwide.com/categories",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 3,
-
-                                name: "Ship Supply",
-
-                                item:
-                                    "https://shipsparesworldwide.com/categories/supply",
-                            },
-                        ],
-                    }),
+                    },
                 }}
             />
-            <Script
+            <JsonLd
+                id="breadcrumb-schema"
+                data={{
+                    "@context": "https://schema.org",
+
+                    "@type": "BreadcrumbList",
+
+                    "@id":
+                        "https://shipsparesworldwide.com/categories/supply#breadcrumb",
+
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+
+                            name: "Home",
+
+                            item:
+                                "https://shipsparesworldwide.com",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+
+                            name: "Categories",
+
+                            item:
+                                "https://shipsparesworldwide.com/categories",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 3,
+
+                            name: "Ship Supply",
+
+                            item:
+                                "https://shipsparesworldwide.com/categories/supply",
+                        },
+                    ],
+                }}
+            />
+            <JsonLd
                 id="service-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "Service",
+                    "@type": "Service",
 
+                    "@id":
+                        "https://shipsparesworldwide.com/categories/supply#service",
+
+                    name:
+                        "Worldwide Ship Supply Services",
+
+                    description:
+                        "Worldwide ship supply solutions including engine spare parts, ship machinery, OEM procurement, emergency sourcing, marine logistics and technical support.",
+
+                    url:
+                        "https://shipsparesworldwide.com/categories/supply",
+
+                    provider: {
                         "@id":
-                            "https://shipsparesworldwide.com/categories/supply#service",
+                            "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        name:
-                            "Worldwide Ship Supply Services",
+                    areaServed: {
+                        "@type": "Place",
 
-                        description:
-                            "Worldwide ship supply solutions including engine spare parts, ship machinery, OEM procurement, emergency sourcing, marine logistics and technical support.",
+                        name: "Worldwide",
+                    },
 
-                        url:
-                            "https://shipsparesworldwide.com/categories/supply",
+                    serviceType: [
+                        "Ship Supply",
+                        "Marine Spare Parts",
+                        "Ship Machinery Supply",
+                        "OEM Parts",
+                        "Marine Procurement",
+                        "Emergency Ship Supply",
+                    ],
 
-                        provider: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
+                    audience: {
+                        "@type": "Audience",
 
-                        areaServed: {
-                            "@type": "Place",
-
-                            name: "Worldwide",
-                        },
-
-                        serviceType: [
-                            "Ship Supply",
-                            "Marine Spare Parts",
-                            "Ship Machinery Supply",
-                            "OEM Parts",
-                            "Marine Procurement",
-                            "Emergency Ship Supply",
-                        ],
-
-                        audience: {
-                            "@type": "Audience",
-
-                            audienceType:
-                                "Ship Owners, Ship Managers, Marine Engineers, Shipyards, Marine Procurement Teams",
-                        },
-                    }),
+                        audienceType:
+                            "Ship Owners, Ship Managers, Marine Engineers, Shipyards, Marine Procurement Teams",
+                    },
                 }}
             />
             <>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 
 import { getRegion, regions } from "@/lib/regions";
@@ -92,161 +92,134 @@ export default async function RegionPage({
 
     return (
         <>
-            <Script
+            <JsonLd
                 id="region-webpage-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context":
-                            "https://schema.org",
+                data={{
+                    "@context":
+                        "https://schema.org",
 
-                        "@type":
-                            "WebPage",
+                    "@type":
+                        "WebPage",
 
-                        name: data.metaTitle,
+                    name: data.metaTitle,
 
-                        description:
-                            data.metaDescription,
+                    description:
+                        data.metaDescription,
 
-                        url:
-                            `https://shipsparesworldwide.com/regions/${region}`,
+                    url:
+                        `https://shipsparesworldwide.com/regions/${region}`,
 
-                        isPartOf: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#website",
-                        },
+                    isPartOf: {
+                        "@id":
+                            "https://shipsparesworldwide.com/#website",
+                    },
 
-                        about: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
-                    }),
+                    about: {
+                        "@id":
+                            "https://shipsparesworldwide.com/#organization",
+                    },
                 }}
             />
 
             {/* Breadcrumb */}
-            <Script
+            <JsonLd
                 id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context":
-                            "https://schema.org",
+                data={{
+                    "@context":
+                        "https://schema.org",
 
-                        "@type":
-                            "BreadcrumbList",
+                    "@type":
+                        "BreadcrumbList",
 
-                        itemListElement: [
-                            {
-                                "@type":
-                                    "ListItem",
+                    itemListElement: [
+                        {
+                            "@type":
+                                "ListItem",
 
-                                position: 1,
+                            position: 1,
 
-                                name: "Home",
+                            name: "Home",
 
-                                item:
-                                    "https://shipsparesworldwide.com",
-                            },
-                            {
-                                "@type":
-                                    "ListItem",
+                            item:
+                                "https://shipsparesworldwide.com",
+                        },
+                        {
+                            "@type":
+                                "ListItem",
 
-                                position: 2,
+                            position: 2,
 
-                                name:
-                                    "Regions",
+                            name:
+                                data.name,
 
-                                item:
-                                    "https://shipsparesworldwide.com/regions",
-                            },
-                            {
-                                "@type":
-                                    "ListItem",
-
-                                position: 3,
-
-                                name:
-                                    data.name,
-
-                                item:
-                                    `https://shipsparesworldwide.com/regions/${region}`,
-                            },
-                        ],
-                    }),
+                            item:
+                                `https://shipsparesworldwide.com/regions/${region}`,
+                        },
+                    ],
                 }}
             />
 
             {/* Service Schema */}
-            <Script
+            <JsonLd
                 id="service-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context":
-                            "https://schema.org",
+                data={{
+                    "@context":
+                        "https://schema.org",
 
+                    "@type":
+                        "Service",
+
+                    serviceType:
+                        `Marine Spare Parts Supply in ${data.name}`,
+
+                    provider: {
+                        "@id":
+                            "https://shipsparesworldwide.com/#organization",
+                    },
+
+                    areaServed: {
                         "@type":
-                            "Service",
+                            "Region",
 
-                        serviceType:
-                            `Marine Spare Parts Supply in ${data.name}`,
+                        name:
+                            data.name,
+                    },
 
-                        provider: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
-
-                        areaServed: {
-                            "@type":
-                                "Region",
-
-                            name:
-                                data.name,
-                        },
-
-                        url:
-                            `https://shipsparesworldwide.com/regions/${region}`,
-                    }),
+                    url:
+                        `https://shipsparesworldwide.com/regions/${region}`,
                 }}
             />
 
-            <Script
+            <JsonLd
                 id="faq-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "FAQPage",
-                        mainEntity: data.faqs.map((faq) => ({
-                            "@type": "Question",
-                            name: faq.question,
-                            acceptedAnswer: {
-                                "@type": "Answer",
-                                text: faq.answer,
-                            },
-                        })),
-                    }),
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    mainEntity: data.faqs.map((faq) => ({
+                        "@type": "Question",
+                        name: faq.question,
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: faq.answer,
+                        },
+                    })),
                 }}
             />
 
-            <Script
+            <JsonLd
                 id="region-itemlist"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "ItemList",
-                        name: `${data.name} Countries`,
-                        itemListElement: data.countries.map(
-                            (country, index) => ({
-                                "@type": "ListItem",
-                                position: index + 1,
-                                name: country.name,
-                                url: `https://shipsparesworldwide.com/countries/${country.slug}`,
-                            })
-                        ),
-                    }),
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "ItemList",
+                    name: `${data.name} Countries`,
+                    itemListElement: data.countries.map(
+                        (country, index) => ({
+                            "@type": "ListItem",
+                            position: index + 1,
+                            name: country.name,
+                            url: `https://shipsparesworldwide.com/countries/${country.slug}`,
+                        })
+                    ),
                 }}
             />
 

@@ -1,6 +1,9 @@
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 
+// Refresh cached pages hourly so new Sanity content shows up without a deploy.
+export const revalidate = 3600;
+
 interface PublicLayoutProps {
   children: React.ReactNode;
 }

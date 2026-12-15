@@ -4,7 +4,7 @@ import HomeInsights from "@/components/home/HomeInsight";
 import LogisticsNetworkSection from "@/components/home/LogisticsNetwork";
 import { getLatestBlogs } from "@/sanity/lib/getLatestBlogs";
 import type { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 
 const homeCategories = [
   {
@@ -61,11 +61,9 @@ export default async function Home() {
 
   return (
     <>
-      <Script
+      <JsonLd
         id="homepage-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+        data={{
             "@context": "https://schema.org",
             "@type": "WebPage",
 
@@ -75,14 +73,11 @@ export default async function Home() {
               "Worldwide supplier of marine spare parts, ship spare parts, marine engine spare parts, ship machinery, OEM marine components, and vessel equipment.",
 
             url: "https://shipsparesworldwide.com",
-          }),
         }}
-      />
-      <Script
+    />
+      <JsonLd
         id="homepage-category-list"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+        data={{
             "@context": "https://schema.org",
             "@type": "ItemList",
 
@@ -94,14 +89,11 @@ export default async function Home() {
               name: category.title,
               url: `https://shipsparesworldwide.com${category.slug}`,
             })),
-          }),
         }}
-      />
-      <Script
+    />
+      <JsonLd
         id="navigation-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+        data={{
             "@context": "https://schema.org",
             "@type": "SiteNavigationElement",
 
@@ -120,9 +112,8 @@ export default async function Home() {
               "https://shipsparesworldwide.com/blogs",
               "https://shipsparesworldwide.com/contact",
             ],
-          }),
         }}
-      />
+    />
       <div>
         <Hero />
         <HomeCategories categories={homeCategories} />

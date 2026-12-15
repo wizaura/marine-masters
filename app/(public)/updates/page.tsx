@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 
 import { getUpdates } from "@/sanity/lib/getUpdates";
 import Hero from "@/components/updates/Hero";
 
 export const metadata: Metadata = {
-    title: "Latest Product Updates | Marine Masters",
+    title: "Latest Product Updates",
 
     description:
         "Explore the latest marine engine spare parts, ship machinery, and newly added products available from Marine Masters.",
@@ -51,22 +51,19 @@ export default async function UpdatesPage({
 
     return (
         <>
-            <Script
+            <JsonLd
                 id="updates-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "CollectionPage",
+                    "@type": "CollectionPage",
 
-                        name: "Latest Product Updates",
+                    name: "Latest Product Updates",
 
-                        url: "https://shipsparesworldwide.com/updates",
+                    url: "https://shipsparesworldwide.com/updates",
 
-                        description:
-                            "Recently added marine engine spare parts and ship machinery products.",
-                    }),
+                    description:
+                        "Recently added marine engine spare parts and ship machinery products.",
                 }}
             />
 

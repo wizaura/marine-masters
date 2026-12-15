@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -146,83 +147,77 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
 
         {/* Organization Schema */}
-        <Script
+        <JsonLd
           id="organization-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "@id": "https://shipsparesworldwide.com/#organization",
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://shipsparesworldwide.com/#organization",
 
-              name: "Marine Masters",
+            name: "Marine Masters",
 
-              url: "https://shipsparesworldwide.com",
+            url: "https://shipsparesworldwide.com",
 
-              logo: "https://shipsparesworldwide.com/logo.png",
+            logo: "https://shipsparesworldwide.com/logo.png",
 
+            email: "sales@shipsparesworldwide.com",
+
+            description:
+              "Marine Masters is a worldwide supplier of engine parts, ship machinery, ship spare parts, OEM components, industrial equipment, and marine automation systems.",
+
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "Sales",
               email: "sales@shipsparesworldwide.com",
+              areaServed: "Worldwide",
+              availableLanguage: ["English"],
+            },
 
-              description:
-                "Marine Masters is a worldwide supplier of engine parts, ship machinery, ship spare parts, OEM components, industrial equipment, and marine automation systems.",
-
-              contactPoint: {
-                "@type": "ContactPoint",
-                contactType: "Sales",
-                email: "sales@shipsparesworldwide.com",
-                areaServed: "Worldwide",
-                availableLanguage: ["English"],
-              },
-
-              knowsAbout: [
-                "Marine Spare Parts",
-                "Ship Spare Parts",
-                "Marine Engine Spare Parts",
-                "Ship Machinery",
-                "Marine Pumps",
-                "Marine Turbochargers",
-                "Marine Air Compressors",
-                "Marine Purifiers",
-                "Heat Exchangers",
-                "OEM Marine Components",
-                "Genuine Marine Spare Parts",
-                "Worldwide Ship Spare Parts Supply"
-              ],
+            knowsAbout: [
+              "Marine Spare Parts",
+              "Ship Spare Parts",
+              "Marine Engine Spare Parts",
+              "Ship Machinery",
+              "Marine Pumps",
+              "Marine Turbochargers",
+              "Marine Air Compressors",
+              "Marine Purifiers",
+              "Heat Exchangers",
+              "OEM Marine Components",
+              "Genuine Marine Spare Parts",
+              "Worldwide Ship Spare Parts Supply"
+            ],
 
 
-              sameAs: [
-                // Add LinkedIn, Facebook, Instagram etc.
-              ],
-            }),
+            sameAs: [
+              // Add LinkedIn, Facebook, Instagram etc.
+            ],
           }}
         />
 
         {/* Website Schema */}
-        <Script
+        <JsonLd
           id="website-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
+          data={{
+            "@context": "https://schema.org",
 
-              "@type": "WebSite",
+            "@type": "WebSite",
 
-              "@id": "https://shipsparesworldwide.com/#website",
+            "@id": "https://shipsparesworldwide.com/#website",
 
+            name: "Marine Masters",
+
+            url: "https://shipsparesworldwide.com",
+
+            description:
+              "Worldwide supplier of engine parts, ship machinery, OEM spare parts and industrial equipment.",
+
+            inLanguage: "en",
+
+            publisher: {
+              "@type": "Organization",
               name: "Marine Masters",
-
-              url: "https://shipsparesworldwide.com",
-
-              description:
-                "Worldwide supplier of engine parts, ship machinery, OEM spare parts and industrial equipment.",
-
-              inLanguage: "en",
-
-              publisher: {
-                "@type": "Organization",
-                name: "Marine Masters",
-              },
-            }),
+            },
           }}
         />
         {children}

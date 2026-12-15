@@ -68,7 +68,7 @@ export default function UpdatesGrid({
                     </div>
 
                     <div>
-                        <h2
+                        <h1
                             className="
                                 text-4xl
                                 font-bold
@@ -76,8 +76,8 @@ export default function UpdatesGrid({
                                 lg:text-6xl
                             "
                         >
-                            {products.length} newly added products.
-                        </h2>
+                            {products.length} newly added marine spare parts and machinery products.
+                        </h1>
 
                         <div className="relative my-6 max-w-xl">
                             <Search

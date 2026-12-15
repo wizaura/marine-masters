@@ -1,6 +1,6 @@
 import Hero from "@/components/contact/Hero";
 import ContactInsights from "@/components/contact/ContactInsight";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 
 const faqs = [
@@ -38,7 +38,7 @@ const faqs = [
 
 
 export const metadata: Metadata = {
-    title: "Contact Marine Masters",
+    title: { absolute: "Contact Marine Masters" },
 
     description:
         "Contact Marine Masters for engine parts, ship machinery, OEM components, worldwide spare part sourcing, quotations, and global marine logistics support.",
@@ -84,88 +84,79 @@ export const metadata: Metadata = {
 export default function ContactPage() {
     return (
         <>
-            <Script
+            <JsonLd
                 id="contact-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "ContactPage",
+                    "@type": "ContactPage",
 
-                        "@id": "https://shipsparesworldwide.com/contact/#webpage",
+                    "@id": "https://shipsparesworldwide.com/contact/#webpage",
 
-                        name: "Contact Marine Masters",
+                    name: "Contact Marine Masters",
 
-                        url: "https://shipsparesworldwide.com/contact",
+                    url: "https://shipsparesworldwide.com/contact",
 
-                        inLanguage: "en",
+                    inLanguage: "en",
 
-                        description:
-                            "Contact Marine Masters for engine parts, ship machinery, worldwide sourcing, quotations, and marine equipment enquiries.",
+                    description:
+                        "Contact Marine Masters for engine parts, ship machinery, worldwide sourcing, quotations, and marine equipment enquiries.",
 
-                        isPartOf: {
-                            "@id": "https://shipsparesworldwide.com/#website",
-                        },
+                    isPartOf: {
+                        "@id": "https://shipsparesworldwide.com/#website",
+                    },
 
-                        about: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                        },
+                    about: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        publisher: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                        },
+                    publisher: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        mainEntity: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
-                        },
-                    }),
+                    mainEntity: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
                 }}
             />
-            <Script
+            <JsonLd
                 id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "BreadcrumbList",
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
 
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Home",
-                                item: "https://shipsparesworldwide.com",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: "Contact",
-                                item: "https://shipsparesworldwide.com/contact",
-                            },
-                        ],
-                    }),
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+                            name: "Home",
+                            item: "https://shipsparesworldwide.com",
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: "Contact",
+                            item: "https://shipsparesworldwide.com/contact",
+                        },
+                    ],
                 }}
             />
-            <Script
+            <JsonLd
                 id="faq-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "FAQPage",
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
 
-                        mainEntity: faqs.map((faq) => ({
-                            "@type": "Question",
+                    mainEntity: faqs.map((faq) => ({
+                        "@type": "Question",
 
-                            name: faq.question,
+                        name: faq.question,
 
-                            acceptedAnswer: {
-                                "@type": "Answer",
-                                text: faq.answer,
-                            },
-                        })),
-                    }),
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: faq.answer,
+                        },
+                    })),
                 }}
             />
             <div>

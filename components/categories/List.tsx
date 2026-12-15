@@ -24,10 +24,10 @@ export default function CategoriesList({
           </div>
 
           <div>
-            <h2 className="text-4xl lg:text-6xl font-bold leading-tight">
+            <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
               Explore marine spare parts, engine components, and
               ship machinery categories.
-            </h2>
+            </h1>
           </div>
         </div>
 

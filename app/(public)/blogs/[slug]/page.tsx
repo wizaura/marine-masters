@@ -7,7 +7,8 @@ import CTA from "@/components/ui/CTA";
 
 import { getBlogBySlug } from "@/sanity/lib/getBlogBySlug";
 import { urlFor } from "@/sanity/lib/image";
-import Script from "next/script";
+import JsonLd from "@/components/seo/JsonLd";
+import { stripBrandSuffix } from "@/lib/seo";
 import { getRelatedBlogs } from "@/sanity/lib/getRelatedBlogs";
 
 type Props = {
@@ -37,143 +38,134 @@ export default async function BlogDetailPage({
     return (
         <>
 
-            <Script
+            <JsonLd
                 id="blog-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
+                data={{
+                    "@context": "https://schema.org",
 
-                        "@type": "BlogPosting",
+                    "@type": "BlogPosting",
 
-                        "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#article`,
+                    "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#article`,
 
-                        headline: blog.title,
+                    headline: blog.title,
 
-                        description:
-                            blog.seoDescription ||
-                            blog.excerpt,
+                    description:
+                        blog.seoDescription ||
+                        blog.excerpt,
 
-                        image: blog.featuredImage
-                            ? [
-                                urlFor(blog.featuredImage)
-                                    .width(1600)
-                                    .url(),
-                            ]
-                            : [],
+                    image: blog.featuredImage
+                        ? [
+                            urlFor(blog.featuredImage)
+                                .width(1600)
+                                .url(),
+                        ]
+                        : [],
 
-                        datePublished:
-                            blog.publishedAt,
+                    datePublished:
+                        blog.publishedAt,
 
-                        dateModified:
-                            blog._updatedAt,
+                    dateModified:
+                        blog._updatedAt,
 
-                        author: {
-                            "@type": "Organization",
+                    author: {
+                        "@type": "Organization",
 
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
+                        "@id":
+                            "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        publisher: {
-                            "@id":
-                                "https://shipsparesworldwide.com/#organization",
-                        },
+                    publisher: {
+                        "@id":
+                            "https://shipsparesworldwide.com/#organization",
+                    },
 
-                        mainEntityOfPage: {
-                            "@type": "WebPage",
-
-                            "@id":
-                                `https://shipsparesworldwide.com/blogs/${blog.slug.current}#webpage`,
-                        },
-
-                        inLanguage: "en",
-                    }),
-                }}
-            />
-            <Script
-                id="breadcrumb-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "BreadcrumbList",
-                        "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#breadcrumb`,
-
-                        itemListElement: [
-                            {
-                                "@type": "ListItem",
-                                position: 1,
-                                name: "Home",
-                                item: "https://shipsparesworldwide.com",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 2,
-                                name: "Blogs",
-                                item: "https://shipsparesworldwide.com/blogs",
-                            },
-                            {
-                                "@type": "ListItem",
-                                position: 3,
-                                name: blog.title,
-                                item:
-                                    `https://shipsparesworldwide.com/blogs/${blog.slug.current}`,
-                            },
-                        ],
-                    }),
-                }}
-            />
-            <Script
-                id="webpage-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-
+                    mainEntityOfPage: {
                         "@type": "WebPage",
 
-                        "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#webpage`,
+                        "@id":
+                            `https://shipsparesworldwide.com/blogs/${blog.slug.current}#webpage`,
+                    },
 
-                        name: blog.title,
+                    inLanguage: "en",
+                }}
+            />
+            <JsonLd
+                id="breadcrumb-schema"
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#breadcrumb`,
 
-                        url: `https://shipsparesworldwide.com/blogs/${blog.slug.current}`,
-
-                        inLanguage: "en",
-
-                        description:
-                            blog.seoDescription ||
-                            blog.excerpt,
-
-                        isPartOf: {
-                            "@id": "https://shipsparesworldwide.com/#website",
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+                            name: "Home",
+                            item: "https://shipsparesworldwide.com",
                         },
-
-                        about: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: "Blogs",
+                            item: "https://shipsparesworldwide.com/blogs",
                         },
-
-                        publisher: {
-                            "@id": "https://shipsparesworldwide.com/#organization",
+                        {
+                            "@type": "ListItem",
+                            position: 3,
+                            name: blog.title,
+                            item:
+                                `https://shipsparesworldwide.com/blogs/${blog.slug.current}`,
                         },
+                    ],
+                }}
+            />
+            <JsonLd
+                id="webpage-schema"
+                data={{
+                    "@context": "https://schema.org",
 
-                        primaryImageOfPage: {
-                            "@type": "ImageObject",
-                            url: blog.featuredImage
-                                ? urlFor(blog.featuredImage)
-                                    .width(1600)
-                                    .url()
-                                : "https://shipsparesworldwide.com/blog-og.jpg",
-                        },
+                    "@type": "WebPage",
 
-                        breadcrumb: {
-                            "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#breadcrumb`,
-                        },
+                    "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#webpage`,
 
-                        mainEntity: {
-                            "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#article`,
-                        },
-                    }),
+                    name: blog.title,
+
+                    url: `https://shipsparesworldwide.com/blogs/${blog.slug.current}`,
+
+                    inLanguage: "en",
+
+                    description:
+                        blog.seoDescription ||
+                        blog.excerpt,
+
+                    isPartOf: {
+                        "@id": "https://shipsparesworldwide.com/#website",
+                    },
+
+                    about: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
+
+                    publisher: {
+                        "@id": "https://shipsparesworldwide.com/#organization",
+                    },
+
+                    primaryImageOfPage: {
+                        "@type": "ImageObject",
+                        url: blog.featuredImage
+                            ? urlFor(blog.featuredImage)
+                                .width(1600)
+                                .url()
+                            : "https://shipsparesworldwide.com/og-image.jpg",
+                    },
+
+                    breadcrumb: {
+                        "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#breadcrumb`,
+                    },
+
+                    mainEntity: {
+                        "@id": `https://shipsparesworldwide.com/blogs/${blog.slug.current}#article`,
+                    },
                 }}
             />
             <div>
@@ -209,7 +201,7 @@ export async function generateMetadata({
     }
 
     return {
-        title: blog.seoTitle || blog.title,
+        title: stripBrandSuffix(blog.seoTitle || blog.title),
 
         description:
             blog.seoDescription ||
