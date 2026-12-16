@@ -10,6 +10,7 @@ import { urlFor } from "@/sanity/lib/image";
 import { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { joinBrandAndType, metaDescription } from "@/lib/seo";
+import { getEngineContent } from "@/lib/engine/content";
 
 export async function generateMetadata({
     params,
@@ -172,6 +173,8 @@ export default async function CategorySubItemPage({
             notFound();
         }
 
+        const engineContent = getEngineContent(model);
+
         const title = model.name;
 
         const description =
@@ -290,6 +293,21 @@ export default async function CategorySubItemPage({
                         },
                     }}
                 />
+
+                {engineContent && (
+                    <JsonLd
+                        id="faq-schema"
+                        data={{
+                            "@context": "https://schema.org",
+                            "@type": "FAQPage",
+                            mainEntity: engineContent.faqs.map((faq) => ({
+                                "@type": "Question",
+                                name: faq.question,
+                                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                            })),
+                        }}
+                    />
+                )}
 
                 <EngineModelPage
                     model={model}

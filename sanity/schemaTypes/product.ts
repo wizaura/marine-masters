@@ -96,5 +96,139 @@ export default defineType({
       title: "Image",
       type: "image",
     }),
+
+    defineField({
+      name: "directAnswer",
+      title: "Direct Answer",
+      description:
+        "Optional. 40–60 words shown at the top of the page. Leave empty to generate it from the product details.",
+      type: "text",
+      rows: 4,
+      validation: Rule => Rule.max(500),
+    }),
+
+    defineField({
+      name: "partNumbers",
+      title: "Part Numbers",
+      description: "Maker's part numbers, exactly as printed. Only add verified numbers.",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+      validation: Rule => Rule.unique(),
+    }),
+
+    defineField({
+      name: "dimensions",
+      title: "Dimensions",
+      description: 'For example "Bore 220 mm, height 285 mm".',
+      type: "string",
+    }),
+
+    defineField({
+      name: "weightKg",
+      title: "Weight (kg)",
+      type: "number",
+      validation: Rule => Rule.positive(),
+    }),
+
+    defineField({
+      name: "material",
+      title: "Material",
+      type: "string",
+    }),
+
+    defineField({
+      name: "stockStatus",
+      title: "Stock Status",
+      type: "string",
+      options: {
+        list: [
+          { title: "In stock", value: "in-stock" },
+          { title: "Available on request", value: "on-request" },
+          { title: "Made to order", value: "made-to-order" },
+        ],
+      },
+    }),
+
+    defineField({
+      name: "leadTime",
+      title: "Lead Time",
+      description: 'For example "3–5 working days".',
+      type: "string",
+    }),
+
+    defineField({
+      name: "compatibility",
+      title: "Also Compatible With",
+      description: "Other engines or equipment this part is confirmed to fit.",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({
+              name: "equipment",
+              title: "Engine / Equipment",
+              type: "string",
+              validation: Rule => Rule.required(),
+            }),
+            defineField({ name: "note", title: "Note", type: "string" }),
+          ],
+        },
+      ],
+    }),
+
+    defineField({
+      name: "maintenance",
+      title: "Service Intervals",
+      description: "Only add intervals taken from the maker's manual.",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({
+              name: "task",
+              title: "Task",
+              type: "string",
+              validation: Rule => Rule.required(),
+            }),
+            defineField({
+              name: "interval",
+              title: "Interval",
+              type: "string",
+              validation: Rule => Rule.required(),
+            }),
+            defineField({ name: "source", title: "Source", type: "string" }),
+          ],
+        },
+      ],
+    }),
+
+    defineField({
+      name: "faqs",
+      title: "Extra FAQs",
+      description: "Shown before the questions the page generates.",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({
+              name: "question",
+              title: "Question",
+              type: "string",
+              validation: Rule => Rule.required(),
+            }),
+            defineField({
+              name: "answer",
+              title: "Answer",
+              type: "text",
+              validation: Rule => Rule.required(),
+            }),
+          ],
+        },
+      ],
+    }),
   ],
 });

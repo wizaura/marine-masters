@@ -1,438 +1,63 @@
-import { allRegions } from "../regions/all-regions";
+import type { Location } from "@/lib/locations/types";
 
-export const usa = {
+export const usa: Location = {
     slug: "usa",
-
     name: "United States",
-
-    flag: "🇺🇸",
-
-    metaTitle:
-        "Marine Spare Parts Supplier in USA | Ship Engine & Machinery Parts",
-
+    inText: "the USA",
+    kind: "Country",
+    metaTitle: "Marine Spare Parts Supplier in USA | Ship Engine & Machinery Parts",
     metaDescription:
-        "Marine Masters supplies marine spare parts, marine engine parts, ship machinery, turbocharger parts, pump spares and OEM marine components to vessels, shipyards and marine companies across the United States.",
-
+        "Marine spare parts for ships in the USA: Houston, Los Angeles, New York, New Orleans and more, with US customs rules for ship parts. Request a quote.",
     hero: {
-        title:
-            "Marine Spare Parts Supplier in USA",
-
+        title: "Marine Spare Parts Supplier in USA",
         description:
-            "Source marine engine spare parts, ship machinery, turbocharger components, pump spares and other marine equipment for vessels operating in the United States. Send your manufacturer, model or part number to Marine Masters for a quotation.",
-
-        primaryCta: "Request a Quote",
-
-        secondaryCta: "Browse Marine Spare Parts",
+            "Ship engine and machinery spare parts for foreign ships calling at US ports and for US-flag fleets on the Atlantic, Gulf and Pacific coasts.",
     },
-
-    rfq: {
-        title:
-            "Request Marine Spare Parts for USA",
-
-        description:
-            "Send your part number, manufacturer, engine model, quantity and delivery location. Our team will review your requirement and provide a quotation.",
-
-        fields: [
-            "Manufacturer / Brand",
-            "Engine / Machinery Model",
-            "Part Number",
-            "Quantity",
-            "Delivery Port / Location",
-            "Photo or Drawing",
-        ],
-
-        button: "Send RFQ",
-    },
-
     overview: [
-        "Marine Masters supplies marine spare parts and ship machinery to ship owners, ship managers, shipyards, marine service companies and procurement teams sourcing equipment for vessels operating in the United States.",
-
-        "Our sourcing range covers marine engine spare parts, auxiliary engine components, turbocharger spare parts, marine pump components, oil purifier spares, air compressor parts, fuel injection components, cylinder liners, piston rings, bearings, crankshafts and other critical engine and machinery components.",
-
-        "For quotation requests, customers can provide the manufacturer, engine or machinery model, part number, required quantity and delivery location. This allows our team to identify the required component and prepare a commercial quotation.",
-
-        "Marine Masters supports planned maintenance, vessel repairs, dry-dock requirements and urgent spare-parts procurement with international sourcing and delivery from India to customers and vessels operating in the United States.",
+        "US customs law looks at the ship's flag and trade, not just the parts. A foreign ship in international trade and a US-flag ship can face very different rules for the same cylinder liner.",
+        "Distance is the other factor. A ship may call at Houston, then New York, then leave for Europe. Parts that miss the first port need a long domestic trip to catch the second, so share the full schedule.",
     ],
-
-    commercialProducts: [
-        {
-            name: "Marine Engine Spare Parts",
-            description:
-                "Main and auxiliary engine components for commercial vessel maintenance, repair and overhaul requirements.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Turbocharger Spare Parts",
-            description:
-                "Turbocharger components and replacement parts for marine diesel engine applications.",
-            href: "/categories/machinery/turbocharger",
-        },
-
-        {
-            name: "Marine Pump Spare Parts",
-            description:
-                "Pump components and spare parts for marine and shipboard pumping systems.",
-            href: "/categories/machinery/pumps",
-        },
-
-        {
-            name: "Marine Oil Purifier Spare Parts",
-            description:
-                "Marine oil purifier equipment and spare parts for fuel and lubricating oil purification systems.",
-            href: "/categories/machinery/oil-purifier",
-        },
-
-        {
-            name: "Marine Air Compressor Spare Parts",
-            description:
-                "Components and spare parts for marine air compressor systems used on commercial vessels.",
-            href: "/categories/machinery/air-compressors",
-        },
-
-        {
-            name: "Marine Fuel Injection Parts",
-            description:
-                "Fuel injection components including nozzles and related marine diesel engine parts.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Crankshafts",
-            description:
-                "Crankshaft sourcing for marine diesel engines and major engine overhaul requirements.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Cylinder Liners",
-            description:
-                "Cylinder liners and related components for marine diesel engine maintenance and overhaul.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Piston Rings",
-            description:
-                "Piston rings and related components for marine engine maintenance and repair requirements.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Engine Bearings",
-            description:
-                "Engine bearing components for marine diesel engine maintenance and overhaul applications.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Exhaust Valve Parts",
-            description:
-                "Exhaust valve components and related marine engine spare parts for maintenance and overhaul.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Engine Overhaul Kits",
-            description:
-                "Engine overhaul components and kits for scheduled maintenance and major marine engine work.",
-            href: "/categories/engine-parts",
-        },
+    delivery: [
+        { situation: "Foreign-flag ship in international trade", advice: "Give your agent the parts list early, so they can check whether duty-free vessel supply rules apply." },
+        { situation: "US-flag ship", advice: "Ask your customs broker about vessel repair duty before parts are bought or fitted abroad." },
+        { situation: "Ship on a multi-port schedule", advice: "Share the rotation and pick the port with the longest stay, not always the first one." },
+        { situation: "Mississippi River call", advice: "River berths are spread over a long distance. Give the exact terminal, not just New Orleans." },
     ],
-
-    industries: [
-        "Commercial Shipping",
-        "Container Shipping",
-        "Bulk Carriers",
-        "Tankers",
-        "Ship Management",
-        "Shipyards",
-        "Ship Repair & Dry Dock",
-        "Marine Service Companies",
-        "Offshore Operations",
-        "Offshore Support",
-        "Ferry Operators",
-        "Port Operations",
-        "Cruise & Passenger Vessels",
-        "Offshore Energy",
-        "Coastwise Shipping",
-    ],
-
-    ports: [
-        {
-            name: "Port of Los Angeles",
-            description:
-                "Marine engine spare parts, ship machinery and technical components for vessels operating through Southern California.",
-        },
-
-        {
-            name: "Port of Long Beach",
-            description:
-                "Ship spare parts and marine machinery sourcing for container vessels and commercial shipping operations.",
-        },
-
-        {
-            name: "Port of Houston",
-            description:
-                "Marine engine components, machinery parts and ship spares for vessels operating in the Gulf Coast and Texas.",
-        },
-
-        {
-            name: "Port of New York and New Jersey",
-            description:
-                "Marine spare parts and engine components for commercial vessels, ship operators and marine service companies.",
-        },
-
-        {
-            name: "Port of Savannah",
-            description:
-                "Marine machinery and ship spare parts sourcing for vessels operating through Georgia and the US East Coast.",
-        },
-
-        {
-            name: "Port of Seattle",
-            description:
-                "Marine engine parts, machinery components and vessel maintenance spares for operations in the Pacific Northwest.",
-        },
-
-        {
-            name: "Port of New Orleans",
-            description:
-                "Marine spare parts and machinery sourcing for vessels operating along the Mississippi River and Gulf Coast.",
-        },
-
-        {
-            name: "Port of Charleston",
-            description:
-                "Marine engine components and ship machinery sourcing for vessels, shipyards and marine service operations in South Carolina.",
-        },
-    ],
-
-    engineBrands: [
-        {
-            name: "MAN B&W 2-Stroke",
-            href: "/categories/engine-parts/man-bw-2-stroke",
-        },
-
-        {
-            name: "MAN B&W 4-Stroke",
-            href: "/categories/engine-parts/man-bw-4-stroke",
-        },
-
-        {
-            name: "Wärtsilä",
-            href: "/categories/engine-parts/wartsila",
-        },
-
-        {
-            name: "Sulzer",
-            href: "/categories/engine-parts/sulzer",
-        },
-
-        {
-            name: "Yanmar",
-            href: "/categories/engine-parts/yanmar",
-        },
-
-        {
-            name: "Mitsubishi",
-            href: "/categories/engine-parts/mitsubishi",
-        },
-
-        {
-            name: "Daihatsu",
-            href: "/categories/engine-parts/daihatsu",
-        },
-
-        {
-            name: "Bergen",
-            href: "/categories/engine-parts/bergen",
-        },
-    ],
-
-    machineryBrands: [
-        {
-            name: "ABB",
-            href: "/categories/machinery/turbocharger/abb",
-        },
-
-        {
-            name: "Mitsubishi MET",
-            href: "/categories/machinery/turbocharger/mitsubishi-met",
-        },
-
-        {
-            name: "IHI",
-            href: "/categories/machinery/turbocharger/ihi",
-        },
-
-        {
-            name: "HOLSET",
-            href: "/categories/machinery/turbocharger/holset",
-        },
-
-        {
-            name: "KBB",
-            href: "/categories/machinery/turbocharger/kbb",
-        },
-
-        {
-            name: "Napier",
-            href: "/categories/machinery/turbocharger/napier",
-        },
-
-        {
-            name: "Allweiler",
-            href: "/categories/machinery/pumps/allweiler",
-        },
-
-        {
-            name: "DESMI",
-            href: "/categories/machinery/pumps/desmi",
-        },
-
-        {
-            name: "Grundfos",
-            href: "/categories/machinery/pumps/grundfos",
-        },
-
-        {
-            name: "IMO",
-            href: "/categories/machinery/pumps/imo",
-        },
-
-        {
-            name: "KSB",
-            href: "/categories/machinery/pumps/ksb",
-        },
-
-        {
-            name: "Alfa Laval",
-            href: "/categories/machinery/pumps/alfa-laval-pumps",
-        },
-
-        {
-            name: "Hamworthy",
-            href: "/categories/machinery/pumps/hamworthy-pumps",
-        },
-
-        {
-            name: "Shinko",
-            href: "/categories/machinery/pumps/shinko",
-        },
-
-        {
-            name: "Sulzer Pumps",
-            href: "/categories/machinery/pumps/sulzer",
-        },
-    ],
-
-    whyChooseUs: [
-        "Marine spare parts sourcing from India",
-        "Marine engine and machinery parts",
-        "Manufacturer and part-number identification",
-        "OEM and genuine marine components where available",
-        "Support for planned maintenance and dry-dock requirements",
-        "Emergency spare-parts sourcing",
-        "Competitive RFQ-based quotations",
-        "Worldwide export logistics",
-    ],
-
-    logistics: [
-        "Air freight",
-        "Express courier",
-        "Sea freight",
-        "Emergency spare-parts delivery",
-        "Dry-dock spare-parts packages",
-        "Export documentation support",
-        "Delivery to US ports and locations",
-    ],
-
-    commercialUseCases: [
-        {
-            title: "Vessel Maintenance",
-            description:
-                "Source marine engine and machinery spare parts for scheduled vessel maintenance and repair requirements.",
-        },
-
-        {
-            title: "Dry Dock Requirements",
-            description:
-                "Request engine components, machinery parts and overhaul components for dry-dock projects in the United States.",
-        },
-
-        {
-            title: "Emergency Spare Parts",
-            description:
-                "Submit urgent marine spare-parts requirements with the vessel, port and required delivery location.",
-        },
-
-        {
-            title: "Shipyard Procurement",
-            description:
-                "Source marine engine parts and ship machinery for repair, refurbishment and shipyard projects.",
-        },
-
-        {
-            title: "Fleet Procurement",
-            description:
-                "Support recurring spare-parts requirements for vessel fleets, ship managers and marine operators.",
-        },
-    ],
-
-    faqs: [
-        {
-            question:
-                "Do you supply marine spare parts to the USA?",
-            answer:
-                "Yes. Marine Masters supplies marine spare parts, marine engine components, ship machinery and related marine equipment to customers and vessel operators in the United States.",
-        },
-
-        {
-            question:
-                "Can I request a marine spare part by part number?",
-            answer:
-                "Yes. Send the manufacturer, part number, engine or machinery model, quantity and available photographs or drawings with your RFQ so the requirement can be reviewed.",
-        },
-
-        {
-            question:
-                "What marine engine spare parts can you supply to the USA?",
-            answer:
-                "Our sourcing range includes engine components such as crankshafts, cylinder liners, piston rings, bearings, fuel injection components, exhaust valve parts and engine overhaul components, subject to availability and specification.",
-        },
-
-        {
-            question:
-                "Do you supply marine pump and turbocharger spare parts?",
-            answer:
-                "Yes. Marine Masters sources marine pump spare parts and turbocharger components from manufacturers and machinery categories covered by its marine spare-parts portfolio.",
-        },
-
-        {
-            question:
-                "Can you deliver marine spare parts to US ports?",
-            answer:
-                "Marine Masters supports international logistics and can arrange delivery according to the customer's required US port, destination and shipment requirements.",
-        },
-
-        {
-            question:
-                "What information should I provide for a quotation?",
-            answer:
-                "For a faster quotation, provide the manufacturer, engine or machinery model, serial number where available, part number, quantity, photographs or drawings and the required delivery location.",
-        },
-    ],
-
-    regions: allRegions,
-
-    cta: {
-        heading:
-            "Need Marine Spare Parts in USA?",
-
-        description:
-            "Send your marine engine, ship machinery or spare-parts requirement to Marine Masters. Provide the part number, manufacturer, model and delivery location and request a quotation.",
-
-        button: "Request a Quote",
+    customs: {
+        points: [
+            "US law (19 U.S.C. 1309) lets certain ships take supplies from bonded warehouses or foreign-trade zones free of duty. It covers supplies and equipment for foreign ships engaged in foreign trade.",
+            "US-documented ships are covered by a separate law (19 U.S.C. 1466). It puts a duty on equipment, repair parts and repairs bought abroad, with some exceptions.",
+            "US tariff rates have changed often. Ask your broker for the rate on the day of entry instead of using an old invoice.",
+        ],
+        sources: [
+            { label: "19 U.S.C. 1309: supplies for vessels", href: "https://www.law.cornell.edu/uscode/text/19/1309" },
+            { label: "19 U.S.C. 1466: foreign repairs of vessels", href: "https://www.law.cornell.edu/uscode/text/19/1466" },
+        ],
     },
+    ports: [
+        { name: "Los Angeles and Long Beach", description: "Neighbouring ports that form the largest container gateway in the country." },
+        { name: "Houston", description: "The Gulf Coast's energy and chemical port, with heavy tanker traffic." },
+        { name: "New York and New Jersey", description: "The largest container port complex on the East Coast." },
+        { name: "Savannah", description: "A fast-growing container port in Georgia, up the Savannah River." },
+        { name: "Charleston", description: "A deep-water container and vehicle port in South Carolina." },
+        { name: "New Orleans and the lower Mississippi", description: "River terminals that load grain, coal and oil products for export." },
+        { name: "Seattle", description: "A Pacific Northwest port and a base for Alaska fishing fleets and ferries." },
+    ],
+    parts: [
+        { label: "MAN B&W two-stroke parts", href: "/categories/engine-parts/man-bw-2-stroke", reason: "Tankers, bulk carriers and container ships calling at US ports mainly use two-stroke engines." },
+        { label: "Deck crane parts", href: "/categories/machinery/cranes", reason: "Bulk carriers on the Mississippi often rely on their own deck cranes." },
+        { label: "Ballast water treatment parts", href: "/categories/machinery/ballast-water-treatment-systems", reason: "Ballast water rules are strictly checked in US waters, so system faults can delay a ship." },
+        { label: "Marine hydraulic parts", href: "/categories/machinery/hydraulics", reason: "Hatch covers, winches and cranes all depend on sound hydraulic parts." },
+    ],
+    faqs: [
+        { question: "Are ship spare parts duty-free in the USA?", answer: "Sometimes. Foreign ships in foreign trade may be able to take supplies and equipment free of duty from bonded storage under 19 U.S.C. 1309. The rules are specific, so a customs broker should confirm each case." },
+        { question: "What is US vessel repair duty?", answer: "It is a duty under 19 U.S.C. 1466 on equipment, repair parts and repairs bought abroad for US-documented ships. It is declared when the ship first returns to a US port. Some exceptions apply, including certain work by the ship's own crew." },
+        { question: "Which US port should I choose for delivery?", answer: "Choose the port with the longest stay and the best links to an international airport. Share your full port schedule so there is a fallback if the ship is delayed." },
+        { question: "Can you deliver to river terminals in Louisiana?", answer: "Yes, through your agent. Give the terminal name and river mile if you have it, because berths are spread along a long stretch of the Mississippi." },
+    ],
+    related: [
+        { label: "North America", href: "/regions/north-america" },
+        { label: "United Kingdom", href: "/countries/uk" },
+        { label: "Japan", href: "/countries/japan" },
+    ],
 };

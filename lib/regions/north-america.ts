@@ -1,532 +1,63 @@
-export const northAmerica = {
+import type { Location } from "@/lib/locations/types";
+
+export const northAmerica: Location = {
     slug: "north-america",
-
     name: "North America",
-
-    flag: "🌎",
-
-    metaTitle:
-        "Marine Spare Parts Supplier in North America | Ship Engine & Machinery Parts",
-
+    inText: "North America",
+    kind: "Region",
+    metaTitle: "Marine Spare Parts Supplier in North America | Ship Engine & Machinery Parts",
     metaDescription:
-        "Marine Masters supplies marine spare parts, ship engine parts, OEM marine components, pumps, turbocharger parts, air compressor spares, and ship machinery to vessel operators, shipyards, and marine companies across North America.",
-
+        "Marine spare parts for ships in the USA, Canada and Mexico: Gulf, East Coast, West Coast, Great Lakes and St Lawrence ports. Request a quote.",
     hero: {
-        title:
-            "Marine Spare Parts Supplier in North America",
-
+        title: "Marine Spare Parts Supplier in North America",
         description:
-            "Marine Masters supplies marine engine spare parts, ship machinery, OEM marine components, and replacement parts to ship owners, fleet operators, shipyards, offshore companies, and marine procurement teams across North America.",
+            "Ship engine and machinery spare parts for ships trading on the coasts of the USA, Canada and Mexico, and on the Great Lakes.",
     },
-
     overview: [
-        "North America has a large and diverse maritime industry spanning the Atlantic, Pacific, Gulf of Mexico, Caribbean, Great Lakes, and Arctic regions. Commercial shipping, container terminals, tanker operations, offshore energy, shipyards, ferries, cruise vessels, and marine service companies create ongoing requirements for dependable marine spare parts.",
-
-        "Marine Masters supplies marine spare parts, ship spare parts, marine engine components, auxiliary engine parts, and ship machinery to customers across North American maritime markets. We support ship owners, fleet operators, ship management companies, shipyards, offshore contractors, and marine procurement teams.",
-
-        "Our product portfolio includes marine engine spare parts, fuel injection components, cylinder liners, piston rings, bearings, exhaust valve components, engine overhaul kits, turbocharger spare parts, marine pump components, air compressor spares, purifier components, and other ship machinery requirements.",
-
-        "We support marine customers across the United States, Canada, Mexico, and other North American maritime markets, including major Atlantic, Pacific, Gulf Coast, Great Lakes, and Caribbean-facing operations.",
-
-        "Whether the requirement is for planned maintenance, dry docking, engine overhaul, vessel repair, offshore operations, or an urgent spare parts requirement, Marine Masters provides sourcing and logistics support for vessels and marine businesses operating throughout North America.",
+        "North America has three long coasts and an inland sea route. Ships often visit more than one country on a voyage, and a part cleared in Canada is not automatically cleared in the USA.",
+        "Season matters as well. The St Lawrence Seaway closes in winter, so Great Lakes ships do their main repairs then and need parts on site before the route opens again.",
     ],
-
-    commercialProducts: [
-        {
-            name: "Marine Engine Spare Parts",
-            description:
-                "Main and auxiliary engine spare parts for commercial vessels, container ships, tankers, bulk carriers, offshore vessels, and marine operators.",
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Pump Spare Parts",
-            description:
-                "Marine pump components for ballast, bilge, cooling, fuel, cargo, fire-fighting, and other shipboard systems.",
-            href: "/categories/machinery/pumps",
-        },
-
-        {
-            name: "Marine Turbocharger Spare Parts",
-            description:
-                "Turbocharger components and replacement parts for marine engines used across commercial shipping and offshore fleets.",
-            href: "/categories/machinery/turbocharger",
-        },
-
-        {
-            name: "Marine Air Compressor Spare Parts",
-            description:
-                "Air compressor spare parts for starting air, service air, control air, and auxiliary marine systems.",
-            href: "/categories/machinery/air-compressors",
-        },
-
-        {
-            name: "Marine Oil Purifier Spare Parts",
-            description:
-                "Oil purifier and separator spare parts for marine fuel oil and lubricating oil treatment systems.",
-            href: "/categories/machinery/oil-purifier",
-        },
-
-        {
-            name: "Marine Governor Spare Parts",
-            description:
-                "Governor components and replacement parts for marine engine speed control applications.",
-            href: "/categories/machinery/governor",
-        },
-
-        {
-            name: "Marine Control Panel Components",
-            description:
-                "Marine control panel components and related equipment for vessel machinery and operational systems.",
-            href: "/categories/machinery/control-panel",
-        },
-
-        {
-            name: "Ship Machinery Spare Parts",
-            description:
-                "Marine machinery components and replacement parts for pumps, compressors, separators, turbochargers, and other shipboard equipment.",
-            href: "/categories/machinery",
-        },
+    delivery: [
+        { situation: "Great Lakes ship", advice: "Deliver during the winter lay-up, when engines can be opened without losing trading days." },
+        { situation: "Ship calling at Vancouver and Seattle", advice: "The ports are close, but they are in different countries. Choose one for customs." },
+        { situation: "Gulf of Mexico tanker", advice: "Houston has good air links. Allow for terminal security rules and safety training for drivers." },
+        { situation: "Pacific coast of Mexico", advice: "Use a local agent in Manzanillo, as documents are normally handled in Spanish." },
     ],
-
-    industries: [
-        "Commercial Shipping",
-        "Container Shipping",
-        "Bulk Carriers",
-        "Tankers",
-        "Ship Management",
-        "Shipyards",
-        "Ship Repair & Dry Dock",
-        "Offshore Oil & Gas",
-        "Offshore Support Vessels",
-        "Cruise & Passenger Vessels",
-        "Ferry Operators",
-        "Port Operations",
-        "Marine Engineering Companies",
-        "Coastwise Shipping",
-        "Great Lakes Shipping",
-    ],
-
-    ports: [
-        {
-            name: "Port of Los Angeles",
-            description:
-                "A major US Pacific port supporting container shipping, cargo operations, logistics, and marine services.",
-        },
-
-        {
-            name: "Port of Long Beach",
-            description:
-                "A major US Pacific maritime hub supporting container shipping, cargo operations, and international trade.",
-        },
-
-        {
-            name: "Port of Houston",
-            description:
-                "A major Gulf Coast maritime hub supporting energy, petrochemical, tanker, cargo, and commercial shipping operations.",
-        },
-
-        {
-            name: "Port of New York and New Jersey",
-            description:
-                "A major US Atlantic port supporting container shipping, cargo operations, logistics, and maritime services.",
-        },
-
-        {
-            name: "Port of Savannah",
-            description:
-                "A major US East Coast container port supporting international shipping, cargo logistics, and vessel operations.",
-        },
-
-        {
-            name: "Port of Seattle",
-            description:
-                "A major Pacific Northwest maritime hub supporting container shipping, cruise operations, cargo, and marine services.",
-        },
-
-        {
-            name: "Port of New Orleans",
-            description:
-                "A major Gulf Coast port supporting cargo, bulk, container, energy, and inland waterway connections.",
-        },
-
-        {
-            name: "Port of Charleston",
-            description:
-                "A major US East Coast port supporting container shipping, cargo operations, and maritime logistics.",
-        },
-
-        {
-            name: "Port of Vancouver",
-            description:
-                "A major Canadian Pacific port supporting container shipping, bulk cargo, cruise operations, and international trade.",
-        },
-
-        {
-            name: "Port of Montreal",
-            description:
-                "A major Canadian port supporting container shipping, cargo, logistics, and Great Lakes–St. Lawrence maritime connections.",
-        },
-
-        {
-            name: "Port of Halifax",
-            description:
-                "A major Canadian Atlantic port supporting container shipping, cargo operations, and international maritime trade.",
-        },
-
-        {
-            name: "Port of Manzanillo",
-            description:
-                "A major Mexican Pacific port supporting container shipping, cargo operations, and international maritime trade.",
-        },
-    ],
-
-    engineBrands: [
-        {
-            name: "MAN B&W 2-Stroke",
-            href: "/categories/engine-parts/man-bw-2-stroke",
-        },
-
-        {
-            name: "MAN B&W 4-Stroke",
-            href: "/categories/engine-parts/man-bw-4-stroke",
-        },
-
-        {
-            name: "Wärtsilä",
-            href: "/categories/engine-parts/wartsila",
-        },
-
-        {
-            name: "Sulzer",
-            href: "/categories/engine-parts/sulzer",
-        },
-
-        {
-            name: "Yanmar",
-            href: "/categories/engine-parts/yanmar",
-        },
-
-        {
-            name: "Mitsubishi",
-            href: "/categories/engine-parts/mitsubishi",
-        },
-
-        {
-            name: "Daihatsu",
-            href: "/categories/engine-parts/daihatsu",
-        },
-
-        {
-            name: "Bergen",
-            href: "/categories/engine-parts/bergen",
-        },
-    ],
-
-    machineryBrands: [
-        {
-            name: "ABB",
-            href: "/categories/machinery/abb",
-        },
-
-        {
-            name: "HOLSET",
-            href: "/categories/machinery/turbocharger/holset",
-        },
-
-        {
-            name: "IHI",
-            href: "/categories/machinery/turbocharger/ihi",
-        },
-
-        {
-            name: "KBB",
-            href: "/categories/machinery/turbocharger/kbb",
-        },
-
-        {
-            name: "Mitsubishi MET",
-            href: "/categories/machinery/turbocharger/mitsubishi-met",
-        },
-
-        {
-            name: "Napier",
-            href: "/categories/machinery/turbocharger/napier",
-        },
-
-        {
-            name: "Allweiler",
-            href: "/categories/machinery/pumps/allweiler-pumps",
-        },
-
-        {
-            name: "DESMI",
-            href: "/categories/machinery/pumps/desmi-pumps",
-        },
-
-        {
-            name: "Grundfos",
-            href: "/categories/machinery/pumps/grundfos-pumps",
-        },
-
-        {
-            name: "IMO",
-            href: "/categories/machinery/pumps/imo-pumps",
-        },
-
-        {
-            name: "KSB",
-            href: "/categories/machinery/pumps/ksb-pumps",
-        },
-
-        {
-            name: "Alfa Laval",
-            href: "/categories/machinery/pumps/alfa-lavel-pumps",
-        },
-
-        {
-            name: "Hamworthy",
-            href: "/categories/machinery/pumps/hamworthy-pumps",
-        },
-
-        {
-            name: "Shinko",
-            href: "/categories/machinery/pumps/shinko-pumps",
-        },
-
-        {
-            name: "Sulzer Pumps",
-            href: "/categories/machinery/pumps/sulzer-pumps",
-        },
-    ],
-
-    whyChooseUs: [
-        {
-            title: "North American Marine Sourcing",
-            description:
-                "We support marine spare parts sourcing for vessel operators, shipyards, fleet managers, offshore companies, and marine service providers across North America.",
-        },
-
-        {
-            title: "OEM & Genuine Components",
-            description:
-                "We support sourcing requirements for OEM, genuine, and suitable replacement marine components depending on equipment and application.",
-        },
-
-        {
-            title: "Atlantic, Pacific & Gulf Coverage",
-            description:
-                "Marine spare parts requirements can be coordinated for vessels operating through major North American maritime regions and ports.",
-        },
-
-        {
-            title: "Shipyard & Dry Dock Support",
-            description:
-                "We support spare parts requirements for vessel repairs, dry docking, inspections, scheduled maintenance, and engine overhauls.",
-        },
-
-        {
-            title: "Offshore Marine Support",
-            description:
-                "Marine engine and machinery spare parts can be sourced for offshore support vessels and energy-related marine operations.",
-        },
-
-        {
-            title: "Worldwide Delivery",
-            description:
-                "Marine spare parts can be coordinated for delivery to North American ports, shipyards, vessels, warehouses, and other destinations worldwide.",
-        },
-    ],
-
-    logistics: {
-        heading:
-            "Marine Spare Parts Delivery Across North America",
-
-        description:
-            "Marine Masters coordinates marine spare parts sourcing and delivery for customers across North American maritime markets and for vessels operating internationally.",
-
+    customs: {
         points: [
-            "Delivery to major North American ports",
-            "Support for shipyards and dry dock projects",
-            "Spare parts for scheduled vessel maintenance",
-            "Urgent marine spare parts sourcing",
-            "Support for offshore and energy operations",
-            "Worldwide delivery for North American fleet operators",
+            "The USA, Canada and Mexico each run their own customs. Their shared trade agreement does not give duty-free entry to parts from India, Europe or Asia.",
+            "In the USA, separate laws cover supplies for foreign ships (19 U.S.C. 1309) and repair duty on US-documented ships (19 U.S.C. 1466).",
+            "US tariff rates have changed often, so check the current rate before each shipment.",
         ],
-
-        steps: [
-            {
-                number: "01",
-                title: "Send Your Requirement",
-                description:
-                    "Share the part number, engine model, machinery brand, product name, quantity, vessel details, or other available specifications.",
-            },
-
-            {
-                number: "02",
-                title: "Requirement Review",
-                description:
-                    "Our team reviews the requirement and identifies suitable sourcing options based on the information provided.",
-            },
-
-            {
-                number: "03",
-                title: "Sourcing & Quotation",
-                description:
-                    "Supplier availability is checked and a quotation is prepared for the requested marine spare parts.",
-            },
-
-            {
-                number: "04",
-                title: "Order Confirmation",
-                description:
-                    "After the order details are confirmed, the required parts are arranged for procurement and dispatch.",
-            },
-
-            {
-                number: "05",
-                title: "Delivery Coordination",
-                description:
-                    "Delivery is coordinated to the required port, vessel, shipyard, warehouse, or other destination.",
-            },
+        sources: [
+            { label: "19 U.S.C. 1309: supplies for vessels", href: "https://www.law.cornell.edu/uscode/text/19/1309" },
+            { label: "19 U.S.C. 1466: foreign repairs of vessels", href: "https://www.law.cornell.edu/uscode/text/19/1466" },
         ],
     },
-
-    commercialUseCases: [
-        {
-            title: "Commercial Vessel Maintenance",
-            description:
-                "Marine spare parts for scheduled maintenance and replacement of worn engine and machinery components.",
-        },
-
-        {
-            title: "Dry Dock Projects",
-            description:
-                "Spare parts sourcing for vessel overhauls, dry docking, inspections, ship repair, and refurbishment projects.",
-        },
-
-        {
-            title: "Offshore Operations",
-            description:
-                "Marine engine and machinery spare parts for offshore support vessels and energy-related marine operations.",
-        },
-
-        {
-            title: "Engine Overhauls",
-            description:
-                "Main and auxiliary engine components, overhaul kits, and related parts for planned engine maintenance.",
-        },
-
-        {
-            title: "Fleet Procurement",
-            description:
-                "Marine spare parts sourcing for fleet operators and ship management companies managing vessels across North American markets.",
-        },
-
-        {
-            title: "Emergency Repairs",
-            description:
-                "Urgent sourcing support for vessels requiring replacement marine components during operational repairs.",
-        },
+    ports: [
+        { name: "Los Angeles and Long Beach, USA", description: "The main container gateway for trade with Asia." },
+        { name: "Houston, USA", description: "A centre for tankers, chemicals and offshore work." },
+        { name: "New York and New Jersey, USA", description: "The largest East Coast container complex." },
+        { name: "Savannah, USA", description: "A large container port in the south-east." },
+        { name: "Vancouver, Canada", description: "Canada's largest port, exporting grain, coal and containers." },
+        { name: "Montreal, Canada", description: "A river port far inland on the St Lawrence." },
+        { name: "Halifax, Canada", description: "A deep Atlantic harbour that stays ice-free." },
+        { name: "Manzanillo, Mexico", description: "Mexico's busiest container port, on the Pacific coast." },
     ],
-
+    parts: [
+        { label: "Sulzer engine parts", href: "/categories/engine-parts/sulzer", reason: "Some older ships still depend on Sulzer engines and need parts sourced with care." },
+        { label: "MAN B&W two-stroke parts", href: "/categories/engine-parts/man-bw-2-stroke", reason: "Two-stroke parts for deep-sea ships calling on all three coasts." },
+        { label: "Governor parts", href: "/categories/machinery/governor", reason: "Woodward governors are American-made and fitted to many marine engines." },
+        { label: "Air compressor parts", href: "/categories/machinery/air-compressors", reason: "Cold winters make reliable starting air more important." },
+    ],
     faqs: [
-        {
-            question:
-                "Do you supply marine spare parts across North America?",
-
-            answer:
-                "Yes. Marine Masters supplies marine engine spare parts, ship machinery, OEM marine components, and replacement parts to customers across North American maritime markets.",
-        },
-
-        {
-            question:
-                "Which North American countries do you supply?",
-
-            answer:
-                "We support marine spare parts requirements across the United States, Canada, Mexico, and other North American maritime locations.",
-        },
-
-        {
-            question:
-                "Can you supply marine engine spare parts in the USA?",
-
-            answer:
-                "Yes. We support main engine and auxiliary engine spare parts requirements, including engine components, fuel injection parts, cylinder components, bearings, piston components, exhaust valve components, and overhaul-related parts.",
-        },
-
-        {
-            question:
-                "Do you supply spare parts to North American shipyards?",
-
-            answer:
-                "Yes. Shipyards, ship repair companies, marine engineering companies, and dry dock teams can submit marine spare parts requirements for sourcing and quotation.",
-        },
-
-        {
-            question:
-                "Can you support offshore vessels in the Gulf of Mexico?",
-
-            answer:
-                "Yes. Offshore operators and marine service companies can submit requirements for marine engines, pumps, turbochargers, compressors, purifiers, and other ship machinery.",
-        },
-
-        {
-            question:
-                "Can you support urgent marine spare parts requirements?",
-
-            answer:
-                "Urgent requirements can be submitted with the vessel location, required delivery location, part number, quantity, and required delivery timeframe so that sourcing and logistics options can be reviewed.",
-        },
-
-        {
-            question:
-                "Do you supply OEM and genuine marine spare parts?",
-
-            answer:
-                "We support sourcing requirements for OEM, genuine, and suitable replacement marine spare parts depending on the equipment, application, availability, and customer's requirements.",
-        },
-
-        {
-            question:
-                "Can you deliver marine spare parts to North American ports?",
-
-            answer:
-                "Yes. Delivery can be coordinated to ports, shipyards, warehouses, vessel locations, and other specified destinations according to the order and logistics requirements.",
-        },
+        { question: "Do you supply Great Lakes ships?", answer: "Yes. Plan deliveries around the winter lay-up, and tell us the berth or yard where the ship will stay." },
+        { question: "Can I clear parts in Canada for a ship in Seattle?", answer: "They would still need US customs clearance. It is usually simpler to ship directly to the country where the ship will receive them." },
+        { question: "What affects duty on ship parts in North America?", answer: "The country of entry, the ship's flag and trade, the part's origin and its tariff code all matter. A customs broker can confirm the rate before dispatch." },
     ],
-
-    countries: [
-        {
-            name: "United States",
-            slug: "usa",
-            description:
-                "Marine spare parts for US ports, shipyards, offshore operations, and commercial fleets.",
-        },
-
-        // {
-        //     name: "Canada",
-        //     slug: "canada",
-        //     description:
-        //         "Marine engine and machinery spare parts for Canadian ports, shipping, and marine operations.",
-        // },
-
-        // {
-        //     name: "Mexico",
-        //     slug: "mexico",
-        //     description:
-        //         "Marine spare parts for Mexican ports, Gulf operations, shipping companies, and offshore fleets.",
-        // },
+    related: [
+        { label: "United States", href: "/countries/usa" },
+        { label: "Europe", href: "/regions/europe" },
+        { label: "Asia Pacific", href: "/regions/asia-pacific" },
     ],
-
-    cta: {
-        heading:
-            "Looking for Marine Spare Parts in North America?",
-
-        description:
-            "Send Marine Masters your engine model, part number, equipment details, quantity, or vessel requirement. Our team can review the requirement and provide sourcing and delivery options.",
-
-        button:
-            "Request a Quote",
-    },
 };

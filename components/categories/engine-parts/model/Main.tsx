@@ -4,6 +4,7 @@ import EngineModelOverview from "./Overview";
 import EngineModelPartTypes from "./PartTypes";
 import OtherEngineModels from "./OtherEngineModels";
 import EngineModelCTA from "./EngineModelCTA";
+import EngineModelDetails from "./Details";
 
 export default async function EngineModelPage({
     model,
@@ -35,6 +36,8 @@ export default async function EngineModelPage({
                 subItemSlug={subItemSlug}
                 partTypes={partTypes}
             />
+
+            <EngineModelDetails model={model} />
 
             <OtherEngineModels model={model} />
 

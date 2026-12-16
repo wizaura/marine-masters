@@ -1,516 +1,63 @@
-import { allRegions } from "../regions/all-regions";
+import type { Location } from "@/lib/locations/types";
 
-export const uae = {
+export const uae: Location = {
     slug: "uae",
-
     name: "United Arab Emirates",
-
-    flag: "🇦🇪",
-
-    metaTitle:
-        "Marine Spare Parts Supplier in UAE | Ship Engine & Machinery Parts",
-
+    inText: "the UAE",
+    kind: "Country",
+    metaTitle: "Marine Spare Parts Supplier in UAE | Ship Engine & Machinery Parts",
     metaDescription:
-        "Marine Masters supplies marine spare parts, marine engine parts, ship machinery, turbocharger parts, pump spares and OEM marine components to vessels, shipyards and marine companies across the UAE.",
-
+        "Marine spare parts for ships in the UAE: delivery to Jebel Ali, Khalifa Port, Fujairah and Khor Fakkan, with free zone and customs notes. Request a quote.",
     hero: {
-        title:
-            "Marine Spare Parts Supplier in UAE",
-
+        title: "Marine Spare Parts Supplier in UAE",
         description:
-            "Source marine engine spare parts, ship machinery, turbocharger components, pump spares and other marine equipment for vessels operating in the UAE. Send your manufacturer, model or part number to Marine Masters for a quotation.",
-
-        primaryCta: "Request a Quote",
-
-        secondaryCta: "Browse Marine Spare Parts",
+            "Marine engine and machinery spare parts for ships at Jebel Ali, Abu Dhabi, Fujairah and Khor Fakkan. Tell us the port and ETA, and we will quote the parts and delivery together.",
     },
-
-    rfq: {
-        title:
-            "Request Marine Spare Parts for UAE",
-
-        description:
-            "Send your part number, manufacturer, engine model, quantity and delivery location. Our team will review your requirement and provide a quotation.",
-
-        fields: [
-            "Manufacturer / Brand",
-            "Engine / Machinery Model",
-            "Part Number",
-            "Quantity",
-            "Delivery Port / Location",
-            "Photo or Drawing",
-        ],
-
-        button: "Send RFQ",
-    },
-
     overview: [
-        "Marine Masters supplies marine spare parts and ship machinery to ship owners, ship managers, shipyards, marine service companies and procurement teams sourcing equipment for vessels operating in the UAE.",
-
-        "Our sourcing range covers marine engine spare parts, auxiliary engine components, turbocharger spare parts, marine pump components, oil purifier spares, air compressor parts, fuel injection components, cylinder liners, piston rings, bearings, crankshafts and other critical engine and machinery components.",
-
-        "For quotation requests, customers can provide the manufacturer, engine or machinery model, part number, required quantity and delivery location. This allows our team to identify the required component and prepare a commercial quotation.",
-
-        "Marine Masters supports planned maintenance, vessel repairs, dry-dock requirements and urgent spare-parts procurement with international sourcing and delivery from India to customers and vessels operating in the UAE.",
+        "The UAE has two coasts, and that shapes every spare parts delivery. Jebel Ali, Port Rashid and Khalifa Port are inside the Gulf. Fujairah and Khor Fakkan are on the Gulf of Oman, outside the Strait of Hormuz.",
+        "Many ships stop at Fujairah only for bunkers or orders and never enter the Gulf. If yours is one of them, sending parts to a Dubai address adds a road transfer and a launch trip, so tell us the coast as well as the country.",
     ],
-
-    commercialProducts: [
-        {
-            name: "Marine Engine Spare Parts",
-
-            description:
-                "Main and auxiliary engine components for commercial vessel maintenance, repair and overhaul requirements.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Turbocharger Spare Parts",
-
-            description:
-                "Turbocharger components and replacement parts for marine diesel engine applications.",
-
-            href: "/categories/machinery/turbocharger",
-        },
-
-        {
-            name: "Marine Pump Spare Parts",
-
-            description:
-                "Pump components and spare parts for marine and shipboard pumping systems.",
-
-            href: "/categories/machinery/pumps",
-        },
-
-        {
-            name: "Marine Oil Purifier Spare Parts",
-
-            description:
-                "Marine oil purifier equipment and spare parts for fuel and lubricating oil purification systems.",
-
-            href: "/categories/machinery/oil-purifier",
-        },
-
-        {
-            name: "Marine Air Compressor Spare Parts",
-
-            description:
-                "Components and spare parts for marine air compressor systems used on commercial vessels.",
-
-            href: "/categories/machinery/air-compressors",
-        },
-
-        {
-            name: "Marine Fuel Injection Parts",
-
-            description:
-                "Fuel injection components including nozzles and related marine diesel engine parts.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Crankshafts",
-
-            description:
-                "Crankshaft sourcing for marine diesel engines and major engine overhaul requirements.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Cylinder Liners",
-
-            description:
-                "Cylinder liners and related components for marine diesel engine maintenance and overhaul.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Piston Rings",
-
-            description:
-                "Piston rings and related components for marine engine maintenance and repair requirements.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Engine Bearings",
-
-            description:
-                "Engine bearing components for marine diesel engine maintenance and overhaul applications.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Exhaust Valve Parts",
-
-            description:
-                "Exhaust valve components and related marine engine spare parts for maintenance and overhaul.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Engine Overhaul Kits",
-
-            description:
-                "Engine overhaul components and kits for scheduled maintenance and major marine engine work.",
-
-            href: "/categories/engine-parts",
-        },
+    delivery: [
+        { situation: "Alongside at Jebel Ali or Khalifa Port", advice: "Deliver to your agent or free zone warehouse, then to the berth once the gate pass is ready." },
+        { situation: "At Fujairah anchorage", advice: "Consign to the local agent on the east coast and allow time for a supply launch. Keep each package within the ship's crane and launch limits." },
+        { situation: "In dry dock in Dubai", advice: "Send overhaul parts to the yard before the docking date, marked with the ship's name and yard job number." },
+        { situation: "Offshore support vessel in the Gulf", advice: "Deliver to the operator's base, because these vessels often change berth at short notice." },
     ],
-
-    industries: [
-        "Commercial Shipping",
-        "Container Shipping",
-        "Bulk Carriers",
-        "Tankers",
-        "Ship Management",
-        "Shipyards",
-        "Ship Repair & Dry Dock",
-        "Marine Service Companies",
-        "Offshore Operations",
-        "Offshore Support",
-        "Ferry Operators",
-        "Port Operations",
-        "Oil & Gas Marine Operations",
-        "Offshore Energy",
-    ],
-
-    ports: [
-        {
-            name: "Port of Jebel Ali",
-
-            description:
-                "Marine engine spare parts, ship machinery and technical components for vessels calling at Dubai's major commercial port.",
-        },
-
-        {
-            name: "Port of Khalifa",
-
-            description:
-                "Ship spare parts and marine machinery sourcing for vessels operating through Abu Dhabi's major commercial port.",
-        },
-
-        {
-            name: "Port of Mina Zayed",
-
-            description:
-                "Marine engine components, ship machinery and spare-parts sourcing for vessel maintenance and marine operations in Abu Dhabi.",
-        },
-
-        {
-            name: "Port Rashid",
-
-            description:
-                "Marine spare parts and engine components for vessels, marine service companies and ship operations in Dubai.",
-        },
-
-        {
-            name: "Port of Fujairah",
-
-            description:
-                "Marine engine parts, machinery components and urgent spare-parts sourcing for vessels operating through Fujairah.",
-        },
-
-        {
-            name: "Port of Hamriyah",
-
-            description:
-                "Marine machinery and ship spare parts sourcing for vessel operators, shipyards and marine businesses in Sharjah.",
-        },
-
-        {
-            name: "Khor Fakkan Port",
-
-            description:
-                "Marine engine components and ship machinery sourcing for vessels calling at Khor Fakkan and the wider UAE maritime network.",
-        },
-
-        {
-            name: "Mina Saqr Port",
-
-            description:
-                "Marine spare parts and machinery sourcing for vessels operating in Ras Al Khaimah and the northern UAE.",
-        },
-    ],
-
-    engineBrands: [
-        {
-            name: "MAN B&W 2-Stroke",
-
-            href: "/categories/engine-parts/man-bw-2-stroke",
-        },
-
-        {
-            name: "MAN B&W 4-Stroke",
-
-            href: "/categories/engine-parts/man-bw-4-stroke",
-        },
-
-        {
-            name: "Wärtsilä",
-
-            href: "/categories/engine-parts/wartsila",
-        },
-
-        {
-            name: "Sulzer",
-
-            href: "/categories/engine-parts/sulzer",
-        },
-
-        {
-            name: "Yanmar",
-
-            href: "/categories/engine-parts/yanmar",
-        },
-
-        {
-            name: "Mitsubishi",
-
-            href: "/categories/engine-parts/mitsubishi",
-        },
-
-        {
-            name: "Daihatsu",
-
-            href: "/categories/engine-parts/daihatsu",
-        },
-
-        {
-            name: "Bergen",
-
-            href: "/categories/engine-parts/bergen",
-        },
-    ],
-
-    machineryBrands: [
-        {
-            name: "ABB",
-
-            href: "/categories/machinery/turbocharger/abb",
-        },
-
-        {
-            name: "Mitsubishi MET",
-
-            href: "/categories/machinery/turbocharger/mitsubishi-met",
-        },
-
-        {
-            name: "IHI",
-
-            href: "/categories/machinery/turbocharger/ihi",
-        },
-
-        {
-            name: "HOLSET",
-
-            href: "/categories/machinery/turbocharger/holset",
-        },
-
-        {
-            name: "KBB",
-
-            href: "/categories/machinery/turbocharger/kbb",
-        },
-
-        {
-            name: "Napier",
-
-            href: "/categories/machinery/turbocharger/napier",
-        },
-
-        {
-            name: "Allweiler",
-
-            href: "/categories/machinery/pumps/allweiler",
-        },
-
-        {
-            name: "DESMI",
-
-            href: "/categories/machinery/pumps/desmi",
-        },
-
-        {
-            name: "Grundfos",
-
-            href: "/categories/machinery/pumps/grundfos",
-        },
-
-        {
-            name: "IMO",
-
-            href: "/categories/machinery/pumps/imo",
-        },
-
-        {
-            name: "KSB",
-
-            href: "/categories/machinery/pumps/ksb",
-        },
-
-        {
-            name: "Alfa Laval",
-
-            href: "/categories/machinery/pumps/alfa-laval-pumps",
-        },
-
-        {
-            name: "Hamworthy",
-
-            href: "/categories/machinery/pumps/hamworthy-pumps",
-        },
-
-        {
-            name: "Shinko",
-
-            href: "/categories/machinery/pumps/shinko",
-        },
-
-        {
-            name: "Sulzer Pumps",
-
-            href: "/categories/machinery/pumps/sulzer",
-        },
-    ],
-
-    whyChooseUs: [
-        "Marine spare parts sourcing from India",
-
-        "Marine engine and machinery parts",
-
-        "Manufacturer and part-number identification",
-
-        "OEM and genuine marine components where available",
-
-        "Support for planned maintenance and dry-dock requirements",
-
-        "Emergency spare-parts sourcing",
-
-        "Competitive RFQ-based quotations",
-
-        "Worldwide export logistics",
-    ],
-
-    logistics: [
-        "Air freight",
-
-        "Express courier",
-
-        "Sea freight",
-
-        "Emergency spare-parts delivery",
-
-        "Dry-dock spare-parts packages",
-
-        "Export documentation support",
-
-        "Delivery to UAE ports and locations",
-    ],
-
-    commercialUseCases: [
-        {
-            title: "Vessel Maintenance",
-
-            description:
-                "Source marine engine and machinery spare parts for scheduled vessel maintenance and repair requirements.",
-        },
-
-        {
-            title: "Dry Dock Requirements",
-
-            description:
-                "Request engine components, machinery parts and overhaul components for dry-dock projects in the UAE.",
-        },
-
-        {
-            title: "Emergency Spare Parts",
-
-            description:
-                "Submit urgent marine spare-parts requirements with the vessel, port and required delivery location.",
-        },
-
-        {
-            title: "Shipyard Procurement",
-
-            description:
-                "Source marine engine parts and ship machinery for repair, refurbishment and shipyard projects.",
-        },
-
-        {
-            title: "Fleet Procurement",
-
-            description:
-                "Support recurring spare-parts requirements for vessel fleets, ship managers and marine operators.",
-        },
-    ],
-
-    faqs: [
-        {
-            question:
-                "Do you supply marine spare parts to the UAE?",
-
-            answer:
-                "Yes. Marine Masters supplies marine spare parts, marine engine components, ship machinery and related marine equipment to customers and vessel operators in the UAE.",
-        },
-
-        {
-            question:
-                "Can I request a marine spare part by part number?",
-
-            answer:
-                "Yes. Send the manufacturer, part number, engine or machinery model, quantity and available photographs or drawings with your RFQ so the requirement can be reviewed.",
-        },
-
-        {
-            question:
-                "What marine engine spare parts can you supply to the UAE?",
-
-            answer:
-                "Our sourcing range includes engine components such as crankshafts, cylinder liners, piston rings, bearings, fuel injection components, exhaust valve parts and engine overhaul components, subject to availability and specification.",
-        },
-
-        {
-            question:
-                "Do you supply marine pump and turbocharger spare parts?",
-
-            answer:
-                "Yes. Marine Masters sources marine pump spare parts and turbocharger components from manufacturers and machinery categories covered by its marine spare-parts portfolio.",
-        },
-
-        {
-            question:
-                "Can you deliver marine spare parts to UAE ports?",
-
-            answer:
-                "Marine Masters supports international logistics and can arrange delivery according to the customer's required UAE port, destination and shipment requirements.",
-        },
-
-        {
-            question:
-                "What information should I provide for a quotation?",
-
-            answer:
-                "For a faster quotation, provide the manufacturer, engine or machinery model, serial number where available, part number, quantity, photographs or drawings and the required delivery location.",
-        },
-    ],
-
-    regions: allRegions,
-
-    cta: {
-        heading:
-            "Need Marine Spare Parts in UAE?",
-
-        description:
-            "Send your marine engine, ship machinery or spare-parts requirement to Marine Masters. Provide the part number, manufacturer, model and delivery location and request a quotation.",
-
-        button: "Request a Quote",
+    customs: {
+        points: [
+            "Goods entering the UAE mainland are subject to duty under the GCC Common Customs Law. Goods destined for a free zone are exempt while they stay there.",
+            "Goods imported for re-export may need a deposit or guarantee equal to the duty instead of payment.",
+            "The India–UAE trade agreement (CEPA) has been in force since May 2022. Parts of Indian origin may qualify for a lower rate with the right certificate of origin. Parts made elsewhere do not qualify just because they ship from India.",
+        ],
+        sources: [
+            { label: "US International Trade Administration: UAE customs regulations", href: "https://www.trade.gov/country-commercial-guides/united-arab-emirates-customs-regulations" },
+        ],
     },
+    ports: [
+        { name: "Jebel Ali Port", description: "Dubai's main container port, next to a large free zone where parts can be held before delivery to the ship." },
+        { name: "Khalifa Port", description: "Abu Dhabi's deep-water container and industrial port, on the coast between Abu Dhabi and Dubai." },
+        { name: "Port of Fujairah", description: "A major bunkering port on the Gulf of Oman. Deliveries here are often made at anchor by launch." },
+        { name: "Khor Fakkan", description: "Sharjah's east coast container port, reached without passing through the Strait of Hormuz." },
+        { name: "Port Rashid", description: "Dubai's older city port, now known for cruise ships, with large dry docks close by." },
+        { name: "Mina Zayed", description: "Abu Dhabi's city port, used by cruise, general cargo and local vessels." },
+        { name: "Hamriyah Port", description: "A Sharjah port beside a free zone, used by smaller cargo ships and marine workshops." },
+        { name: "Saqr Port", description: "A bulk port in Ras Al Khaimah that ships stone and other dry cargo." },
+    ],
+    parts: [
+        { label: "Oil purifier parts", href: "/categories/machinery/oil-purifier", reason: "Bunkering at Fujairah puts fuel quality in focus, and purifier seals and discs wear faster with dirty fuel." },
+        { label: "Plate heat exchanger parts", href: "/categories/machinery/plate-heat-exchanger", reason: "Warm Gulf seawater leaves less cooling margin, so dirty or worn plates show up sooner as high temperatures." },
+        { label: "MAN B&W four-stroke parts", href: "/categories/engine-parts/man-bw-4-stroke", reason: "Four-stroke engines are common on offshore support vessels and as ship generators." },
+        { label: "Marine pump parts", href: "/categories/machinery/pumps", reason: "Cooling pumps work hard in high seawater temperatures." },
+    ],
+    faqs: [
+        { question: "Can you deliver spare parts to a ship at Fujairah anchorage?", answer: "Yes, through a local agent and supply launch. Send the ship's ETA, the agent's contact and the length of stay. Package size and weight matter, because everything is lifted from a launch." },
+        { question: "Do ship spares attract customs duty in the UAE?", answer: "It depends on where they go. Mainland imports are subject to duty under the GCC Common Customs Law, while goods held in a free zone are exempt. Your agent should confirm the right entry for a ship in transit." },
+        { question: "Can parts be held in Jebel Ali until my ship arrives?", answer: "Parts can usually be held with a free zone warehouse or your agent. Tell us the ETA when you ask for a quote so storage can be planned." },
+        { question: "Which is better for delivery, Dubai or the east coast?", answer: "Use the coast your ship will call at. Dubai suits ships entering the Gulf. Fujairah or Khor Fakkan suits ships that stay in the Gulf of Oman." },
+    ],
+    related: [
+        { label: "Middle East", href: "/regions/middle-east" },
+        { label: "Singapore", href: "/countries/singapore" },
+        { label: "Africa", href: "/regions/africa" },
+    ],
 };

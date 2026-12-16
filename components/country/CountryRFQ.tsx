@@ -472,7 +472,7 @@ export default function CountryRFQ({
                                                     }));
                                                 }
                                             }}
-                                            placeholder="+49 ..."
+                                            placeholder="Include country code"
                                             className={`w-full rounded-xl border px-4 py-3.5 outline-none transition ${
                                                 errors.phone
                                                     ? "border-red-400 focus:border-red-500"

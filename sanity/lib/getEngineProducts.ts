@@ -1,3 +1,4 @@
+import type { Product } from "@/lib/product/types";
 import { client } from "./client";
 
 export async function getEngineProduct(
@@ -5,7 +6,7 @@ export async function getEngineProduct(
     modelSlug: string,
     productSlug: string
 ) {
-    return client.fetch(
+    return client.fetch<Product | null>(
         `
         *[
             _type == "product" &&
@@ -21,6 +22,17 @@ export async function getEngineProduct(
             description,
             condition,
             image,
+
+            directAnswer,
+            partNumbers,
+            dimensions,
+            weightKg,
+            material,
+            stockStatus,
+            leadTime,
+            compatibility,
+            maintenance,
+            faqs,
 
             engineModel->{
                 _id,

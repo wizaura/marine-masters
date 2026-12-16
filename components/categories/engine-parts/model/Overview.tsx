@@ -4,6 +4,8 @@ import { Loader2, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { getEngineContent } from "@/lib/engine/content";
+
 type Props = {
     model: any;
     search: string;
@@ -15,11 +17,14 @@ export default function EngineModelOverview({
 }: Props) {
 
     const router = useRouter();
+    const engine = getEngineContent(model)?.engine ?? model.name;
 
     const [query, setQuery] = useState(search);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
+        if (query.trim() === search) return;
+
         const timer = setTimeout(() => {
             setLoading(true);
 
@@ -35,7 +40,7 @@ export default function EngineModelOverview({
         }, 1000);
 
         return () => clearTimeout(timer);
-    }, [query, router]);
+    }, [query, router, search]);
 
     useEffect(() => {
         setLoading(false);
@@ -63,8 +68,7 @@ export default function EngineModelOverview({
                                 lg:text-6xl
                             "
                         >
-                            Genuine spare parts for
-                            {` ${model.name}`}.
+                            {engine} spare parts
                         </h2>
                         
                     <div className="relative my-6 max-w-xl">
@@ -77,7 +81,7 @@ export default function EngineModelOverview({
                             type="search"
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search engine models..."
+                            placeholder="Search parts for this engine..."
                             className="
             h-14
             w-full
@@ -108,12 +112,8 @@ export default function EngineModelOverview({
                                 text-neutral-600
                             "
                         >
-                            Browse genuine replacement
-                            components, overhaul kits,
-                            consumables, and engine spare
-                            parts compatible with the
-                            {` ${model.name}`} marine
-                            engine platform.
+                            {model.description ??
+                                `Browse spare parts for the ${engine} marine engine.`}
                         </p>
                     </div>
 

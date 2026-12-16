@@ -1,516 +1,64 @@
-import { allRegions } from "../regions/all-regions";
+import type { Location } from "@/lib/locations/types";
 
-export const singapore = {
+export const singapore: Location = {
     slug: "singapore",
-
     name: "Singapore",
-
-    flag: "🇸🇬",
-
-    metaTitle:
-        "Marine Spare Parts Supplier in Singapore | Ship Engine & Machinery Parts",
-
+    inText: "Singapore",
+    kind: "Country",
+    metaTitle: "Marine Spare Parts Supplier in Singapore | Ship Engine & Machinery Parts",
     metaDescription:
-        "Marine Masters supplies marine spare parts, marine engine parts, ship machinery, turbocharger parts, pump spares and OEM marine components to ship owners, ship managers, shipyards and vessels in Singapore.",
-
+        "Marine spare parts for ships calling at Singapore: delivery to anchorages, Tuas, Jurong and Sembawang yards, with GST rules for ship spares. Request a quote.",
     hero: {
-        title:
-            "Marine Spare Parts Supplier in Singapore",
-
+        title: "Marine Spare Parts Supplier in Singapore",
         description:
-            "Source marine engine spare parts, ship machinery, turbocharger components, pump spares and other marine equipment for vessels operating in Singapore. Send your manufacturer, model or part number to Marine Masters for a quotation.",
-
-        primaryCta: "Request a Quote",
-
-        secondaryCta: "Browse Marine Spare Parts",
+            "Ship engine and machinery spare parts for vessels at anchor, at the terminals or in a Singapore shipyard, planned around short port stays.",
     },
-
-    rfq: {
-        title:
-            "Request Marine Spare Parts for Singapore",
-
-        description:
-            "Send your part number, manufacturer, engine model, quantity and delivery location. Our team will review your requirement and provide a quotation.",
-
-        fields: [
-            "Manufacturer / Brand",
-            "Engine / Machinery Model",
-            "Part Number",
-            "Quantity",
-            "Delivery Port / Location",
-            "Photo or Drawing",
-        ],
-
-        button: "Send RFQ",
-    },
-
     overview: [
-        "Marine Masters supplies marine spare parts and ship machinery to ship owners, ship managers, shipyards, marine service companies and procurement teams sourcing equipment for vessels operating in Singapore.",
-
-        "Our sourcing range covers marine engine spare parts, auxiliary engine components, turbocharger spare parts, marine pump components, oil purifier spares, air compressor parts, fuel injection components, cylinder liners, piston rings, bearings, crankshafts and other critical engine and machinery components.",
-
-        "For quotation requests, customers can provide the manufacturer, engine or machinery model, part number, required quantity and delivery location. This allows our team to identify the required component and prepare a commercial quotation.",
-
-        "Marine Masters supports planned maintenance, vessel repairs, dry-dock requirements and urgent spare-parts procurement with international sourcing and delivery from India to customers and vessels operating in Singapore.",
+        "Singapore is one of the busiest places in the world to refuel, repair and supply ships. Port stays are short, and many ships only anchor for bunkers, so the delivery window often matters more than the distance.",
+        "The other common case is a planned yard stay in Tuas or Sembawang. Parts for a docking can arrive early and be checked against the work list before the ship is opened up.",
     ],
-
-    commercialProducts: [
-        {
-            name: "Marine Engine Spare Parts",
-
-            description:
-                "Main and auxiliary engine components for commercial vessel maintenance, repair and overhaul requirements.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Turbocharger Spare Parts",
-
-            description:
-                "Turbocharger components and replacement parts for marine diesel engine applications.",
-
-            href: "/categories/machinery/turbocharger",
-        },
-
-        {
-            name: "Marine Pump Spare Parts",
-
-            description:
-                "Pump components and spare parts for marine and shipboard pumping systems.",
-
-            href: "/categories/machinery/pumps",
-        },
-
-        {
-            name: "Marine Oil Purifier Spare Parts",
-
-            description:
-                "Marine oil purifier equipment and spare parts for fuel and lubricating oil purification systems.",
-
-            href: "/categories/machinery/oil-purifier",
-        },
-
-        {
-            name: "Marine Air Compressor Spare Parts",
-
-            description:
-                "Components and spare parts for marine air compressor systems used on commercial vessels.",
-
-            href: "/categories/machinery/air-compressors",
-        },
-
-        {
-            name: "Marine Fuel Injection Parts",
-
-            description:
-                "Fuel injection components including nozzles and related marine diesel engine parts.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Crankshafts",
-
-            description:
-                "Crankshaft sourcing for marine diesel engines and major engine overhaul requirements.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Cylinder Liners",
-
-            description:
-                "Cylinder liners and related components for marine diesel engine maintenance and overhaul.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Piston Rings",
-
-            description:
-                "Piston rings and related components for marine engine maintenance and repair requirements.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Engine Bearings",
-
-            description:
-                "Engine bearing components for marine diesel engine maintenance and overhaul applications.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Exhaust Valve Parts",
-
-            description:
-                "Exhaust valve components and related marine engine spare parts for maintenance and overhaul.",
-
-            href: "/categories/engine-parts",
-        },
-
-        {
-            name: "Marine Engine Overhaul Kits",
-
-            description:
-                "Engine overhaul components and kits for scheduled maintenance and major marine engine work.",
-
-            href: "/categories/engine-parts",
-        },
+    delivery: [
+        { situation: "At an eastern or western anchorage", advice: "Name the anchorage, not just the port. Parts go out by launch through your agent or launch company." },
+        { situation: "At Tuas or Pasir Panjang terminal", advice: "Give the terminal, berth window and agent, because access is arranged per ship." },
+        { situation: "In a Tuas or Sembawang shipyard", advice: "Deliver to the yard store with the ship's name, hull number and project manager on each package." },
+        { situation: "Passing through without calling", advice: "Parts can be shipped onward to the next port as transhipment cargo." },
     ],
-
-    industries: [
-        "Commercial Shipping",
-        "Container Shipping",
-        "Bulk Carriers",
-        "Tankers",
-        "Ship Management",
-        "Shipyards",
-        "Ship Repair & Dry Dock",
-        "Marine Service Companies",
-        "Offshore Operations",
-        "Offshore Support",
-        "Ferry Operators",
-        "Port Operations",
-        "Bunkering & Marine Services",
-        "Offshore Energy",
-    ],
-
-    ports: [
-        {
-            name: "Port of Singapore",
-
-            description:
-                "Marine engine spare parts, ship machinery and technical components for vessels calling at Singapore and requiring maintenance or repair support.",
-        },
-
-        {
-            name: "Tuas Port",
-
-            description:
-                "Ship spare parts and marine machinery sourcing for container vessels and commercial shipping operations in Singapore.",
-        },
-
-        {
-            name: "Pasir Panjang Terminal",
-
-            description:
-                "Marine engine components and ship machinery sourcing for vessels operating through Singapore's container terminal facilities.",
-        },
-
-        {
-            name: "Jurong Port",
-
-            description:
-                "Marine spare parts, engine components and machinery sourcing for bulk, general cargo and industrial marine operations.",
-        },
-
-        {
-            name: "Sembawang Shipyard",
-
-            description:
-                "Marine engine parts, machinery components and overhaul spares for ship repair, maintenance and marine engineering requirements.",
-        },
-
-        {
-            name: "Keppel Shipyard",
-
-            description:
-                "Marine machinery and ship spare-parts sourcing for vessel repair, conversion and offshore marine projects.",
-        },
-
-        {
-            name: "Gul Shipyard",
-
-            description:
-                "Marine engine components, machinery parts and ship spares for vessel maintenance and ship-repair requirements.",
-        },
-
-        {
-            name: "Benoi Shipyard",
-
-            description:
-                "Marine spare parts and machinery sourcing for ship repair, maintenance and marine engineering operations.",
-        },
-    ],
-
-    engineBrands: [
-        {
-            name: "MAN B&W 2-Stroke",
-
-            href: "/categories/engine-parts/man-bw-2-stroke",
-        },
-
-        {
-            name: "MAN B&W 4-Stroke",
-
-            href: "/categories/engine-parts/man-bw-4-stroke",
-        },
-
-        {
-            name: "Wärtsilä",
-
-            href: "/categories/engine-parts/wartsila",
-        },
-
-        {
-            name: "Sulzer",
-
-            href: "/categories/engine-parts/sulzer",
-        },
-
-        {
-            name: "Yanmar",
-
-            href: "/categories/engine-parts/yanmar",
-        },
-
-        {
-            name: "Mitsubishi",
-
-            href: "/categories/engine-parts/mitsubishi",
-        },
-
-        {
-            name: "Daihatsu",
-
-            href: "/categories/engine-parts/daihatsu",
-        },
-
-        {
-            name: "Bergen",
-
-            href: "/categories/engine-parts/bergen",
-        },
-    ],
-
-    machineryBrands: [
-        {
-            name: "ABB",
-
-            href: "/categories/machinery/turbocharger/abb",
-        },
-
-        {
-            name: "Mitsubishi MET",
-
-            href: "/categories/machinery/turbocharger/mitsubishi-met",
-        },
-
-        {
-            name: "IHI",
-
-            href: "/categories/machinery/turbocharger/ihi",
-        },
-
-        {
-            name: "HOLSET",
-
-            href: "/categories/machinery/turbocharger/holset",
-        },
-
-        {
-            name: "KBB",
-
-            href: "/categories/machinery/turbocharger/kbb",
-        },
-
-        {
-            name: "Napier",
-
-            href: "/categories/machinery/turbocharger/napier",
-        },
-
-        {
-            name: "Allweiler",
-
-            href: "/categories/machinery/pumps/allweiler",
-        },
-
-        {
-            name: "DESMI",
-
-            href: "/categories/machinery/pumps/desmi",
-        },
-
-        {
-            name: "Grundfos",
-
-            href: "/categories/machinery/pumps/grundfos",
-        },
-
-        {
-            name: "IMO",
-
-            href: "/categories/machinery/pumps/imo",
-        },
-
-        {
-            name: "KSB",
-
-            href: "/categories/machinery/pumps/ksb",
-        },
-
-        {
-            name: "Alfa Laval",
-
-            href: "/categories/machinery/pumps/alfa-laval-pumps",
-        },
-
-        {
-            name: "Hamworthy",
-
-            href: "/categories/machinery/pumps/hamworthy-pumps",
-        },
-
-        {
-            name: "Shinko",
-
-            href: "/categories/machinery/pumps/shinko",
-        },
-
-        {
-            name: "Sulzer Pumps",
-
-            href: "/categories/machinery/pumps/sulzer",
-        },
-    ],
-
-    whyChooseUs: [
-        "Marine spare parts sourcing from India",
-
-        "Marine engine and machinery parts",
-
-        "Manufacturer and part-number identification",
-
-        "OEM and genuine marine components where available",
-
-        "Support for planned maintenance and dry-dock requirements",
-
-        "Emergency spare-parts sourcing",
-
-        "Competitive RFQ-based quotations",
-
-        "Worldwide export logistics",
-    ],
-
-    logistics: [
-        "Air freight",
-
-        "Express courier",
-
-        "Sea freight",
-
-        "Emergency spare-parts delivery",
-
-        "Dry-dock spare-parts packages",
-
-        "Export documentation support",
-
-        "Delivery to Singapore ports and locations",
-    ],
-
-    commercialUseCases: [
-        {
-            title: "Vessel Maintenance",
-
-            description:
-                "Source marine engine and machinery spare parts for scheduled vessel maintenance and repair requirements.",
-        },
-
-        {
-            title: "Dry Dock Requirements",
-
-            description:
-                "Request engine components, machinery parts and overhaul components for dry-dock projects in Singapore.",
-        },
-
-        {
-            title: "Emergency Spare Parts",
-
-            description:
-                "Submit urgent marine spare-parts requirements with the vessel, port and required delivery location.",
-        },
-
-        {
-            title: "Shipyard Procurement",
-
-            description:
-                "Source marine engine parts and ship machinery for repair, refurbishment and shipyard projects.",
-        },
-
-        {
-            title: "Fleet Procurement",
-
-            description:
-                "Support recurring spare-parts requirements for vessel fleets, ship managers and marine operators.",
-        },
-    ],
-
-    faqs: [
-        {
-            question:
-                "Do you supply marine spare parts to Singapore?",
-
-            answer:
-                "Yes. Marine Masters supplies marine spare parts, marine engine components, ship machinery and related marine equipment to customers and vessel operators in Singapore.",
-        },
-
-        {
-            question:
-                "Can I request a marine spare part by part number?",
-
-            answer:
-                "Yes. Send the manufacturer, part number, engine or machinery model, quantity and available photographs or drawings with your RFQ so the requirement can be reviewed.",
-        },
-
-        {
-            question:
-                "What marine engine spare parts can you supply to Singapore?",
-
-            answer:
-                "Our sourcing range includes engine components such as crankshafts, cylinder liners, piston rings, bearings, fuel injection components, exhaust valve parts and engine overhaul components, subject to availability and specification.",
-        },
-
-        {
-            question:
-                "Do you supply marine pump and turbocharger spare parts?",
-
-            answer:
-                "Yes. Marine Masters sources marine pump spare parts and turbocharger components from manufacturers and machinery categories covered by its marine spare-parts portfolio.",
-        },
-
-        {
-            question:
-                "Can you deliver marine spare parts to Singapore ports?",
-
-            answer:
-                "Marine Masters supports international logistics and can arrange delivery according to the customer's required Singapore port, destination and shipment requirements.",
-        },
-
-        {
-            question:
-                "What information should I provide for a quotation?",
-
-            answer:
-                "For a faster quotation, provide the manufacturer, engine or machinery model, serial number where available, part number, quantity, photographs or drawings and the required delivery location.",
-        },
-    ],
-
-    regions: allRegions,
-
-    cta: {
-        heading:
-            "Need Marine Spare Parts in Singapore?",
-
-        description:
-            "Send your marine engine, ship machinery or spare-parts requirement to Marine Masters. Provide the part number, manufacturer, model and delivery location and request a quotation.",
-
-        button: "Request a Quote",
+    customs: {
+        points: [
+            "Singapore Customs does not treat ship spares as sea stores. Spares that will be fitted to a ship while it is in Singapore must not be declared as sea stores, and GST is payable.",
+            "Those spares need an In-Payment (GST) permit. Importers in the Major Exporter Scheme or the Import GST Deferment Scheme may use an In-Non-Payment permit instead.",
+            "Cargo that is only transhipped is not subject to duty or GST, but a transhipment permit may be needed.",
+        ],
+        sources: [
+            { label: "Singapore Customs: sea stores and ship spares", href: "https://www.customs.gov.sg/doing-business/export-operations/export-procedures/supply-of-air-sea-stores/" },
+            { label: "Singapore Customs: transhipment procedures", href: "https://www.customs.gov.sg/doing-business/transhipment-operations/transhipment-procedures/transhipment-procedures-overview/" },
+            { label: "IRAS: GST for marine and shipping", href: "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/specific-business-sectors/marine-and-shipping" },
+        ],
     },
+    ports: [
+        { name: "Tuas Port", description: "The new container mega-port in the west, which is taking over from the older city terminals in stages." },
+        { name: "Pasir Panjang Terminal", description: "A large container terminal on the south-west coast." },
+        { name: "Jurong Port", description: "A multi-purpose port for general, bulk and project cargo." },
+        { name: "Singapore anchorages", description: "Bunkering, waiting and crew-change areas off the east and west coasts, served by launch." },
+        { name: "Sembawang", description: "A long-established ship repair area on the north coast, opposite Johor." },
+        { name: "Tuas shipyards", description: "Large repair and conversion yards in the west, including sites run by Seatrium, formed from Keppel's and Sembcorp's marine businesses." },
+        { name: "Benoi and Gul", description: "Industrial basins in Jurong with workshops and smaller yards for coastal and offshore craft." },
+    ],
+    parts: [
+        { label: "MAN B&W two-stroke parts", href: "/categories/engine-parts/man-bw-2-stroke", reason: "Large container ships, tankers and bulk carriers passing through mostly use two-stroke main engines." },
+        { label: "Ballast water treatment parts", href: "/categories/machinery/ballast-water-treatment-systems", reason: "Yard stays are a good time to service ballast water treatment systems." },
+        { label: "Turbocharger parts", href: "/categories/machinery/turbocharger", reason: "Turbocharger overhauls are often timed with a Singapore call." },
+        { label: "Azimuth thruster parts", href: "/categories/machinery/azimuth-thrusters", reason: "Offshore and harbour craft based here rely on thrusters." },
+    ],
+    faqs: [
+        { question: "Is GST payable on ship spares delivered in Singapore?", answer: "Yes, if the spares will be installed while the ship is in Singapore. Singapore Customs says they are subject to GST, must not be declared as sea stores and need the right permit. GST schemes may let registered importers defer payment." },
+        { question: "Can you deliver to a ship at anchor in Singapore?", answer: "Yes, by launch through your local agent. Send the anchorage name, ETA, expected departure time and any limits on lifting gear." },
+        { question: "How early should docking spares be ordered?", answer: "Send the list as soon as the docking date is set. Large castings and crankshafts need the most time. Gaskets and seals can follow once the job list is final." },
+        { question: "Can spares be sent on from Singapore to another port?", answer: "Yes. Goods that are only passing through can move as transhipment cargo, which is not subject to duty or GST. The permit needed depends on the goods and route." },
+    ],
+    related: [
+        { label: "Asia Pacific", href: "/regions/asia-pacific" },
+        { label: "Indonesia", href: "/countries/indonesia" },
+        { label: "Japan", href: "/countries/japan" },
+    ],
 };

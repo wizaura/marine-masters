@@ -7,6 +7,8 @@ import type { Metadata } from "next";
 import { urlFor } from "@/sanity/lib/image";
 import JsonLd from "@/components/seo/JsonLd";
 import { getManufacturerName, metaDescription, toPlainText } from "@/lib/seo";
+import { getDirectAnswer, getFaqs, getSpecifications } from "@/lib/product/content";
+import type { Product } from "@/lib/product/types";
 
 export async function generateMetadata({
     params,
@@ -115,7 +117,7 @@ export default async function ProductDetailPage({
         productSlug,
     } = await params;
 
-    let product = null;
+    let product: Product | null = null;
 
     if (slug === "engine-parts") {
         product = await getEngineProduct(
@@ -162,6 +164,9 @@ export default async function ProductDetailPage({
         product.machineryBrand?.name
     );
 
+    const answer = getDirectAnswer(product);
+    const faqs = getFaqs(product);
+
     return (
         <>
             <JsonLd
@@ -181,7 +186,22 @@ export default async function ProductDetailPage({
 
                     url: currentUrl,
 
-                    sku: product.slug.current,
+                    // Slugs like "piston" repeat across engines, so include the parents.
+                    sku: [itemSlug, subItemSlug, productSlug].join("-"),
+
+                    ...(product.partNumbers?.length && {
+                        mpn: product.partNumbers[0],
+                    }),
+
+                    ...(product.weightKg && {
+                        weight: {
+                            "@type": "QuantitativeValue",
+                            value: product.weightKg,
+                            unitCode: "KGM",
+                        },
+                    }),
+
+                    ...(product.material && { material: product.material }),
 
                     category,
 
@@ -206,20 +226,20 @@ export default async function ProductDetailPage({
                             "@id": "https://shipsparesworldwide.com/#organization",
                         },
 
+                        ...(product.stockStatus === "in-stock" && {
+                            availability: "https://schema.org/InStock",
+                        }),
+
                         ...(product.condition === "reconditioned" && {
                             itemCondition: "https://schema.org/RefurbishedCondition",
                         }),
                     },
 
-                    additionalProperty: [
-                        {
-                            "@type": "PropertyValue",
-
-                            name: "Condition",
-
-                            value: product.condition,
-                        },
-                    ],
+                    additionalProperty: getSpecifications(product).map((row) => ({
+                        "@type": "PropertyValue",
+                        name: row.label,
+                        value: row.value,
+                    })),
                 }}
             />
             <JsonLd
@@ -262,6 +282,23 @@ export default async function ProductDetailPage({
                 }}
             />
             <JsonLd
+                id="faq-schema"
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "@id": `${currentUrl}#faq`,
+
+                    mainEntity: faqs.map((faq) => ({
+                        "@type": "Question",
+                        name: faq.question,
+                        acceptedAnswer: {
+                            "@type": "Answer",
+                            text: faq.answer,
+                        },
+                    })),
+                }}
+            />
+            <JsonLd
                 id="breadcrumb-schema"
                 data={{
                     "@context": "https://schema.org",
@@ -292,14 +329,14 @@ export default async function ProductDetailPage({
                                 {
                                     "@type": "ListItem",
                                     position: 4,
-                                    name: product.engineModel.brand.name,
-                                    item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel.brand.slug.current}`,
+                                    name: product.engineModel!.brand.name,
+                                    item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel!.brand.slug.current}`,
                                 },
                                 {
                                     "@type": "ListItem",
                                     position: 5,
-                                    name: product.engineModel.name,
-                                    item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel.brand.slug.current}/${product.engineModel.slug.current}`,
+                                    name: product.engineModel!.name,
+                                    item: `https://shipsparesworldwide.com/categories/engine-parts/${product.engineModel!.brand.slug.current}/${product.engineModel!.slug.current}`,
                                 },
                                 {
                                     "@type": "ListItem",
@@ -330,14 +367,14 @@ export default async function ProductDetailPage({
                                 {
                                     "@type": "ListItem",
                                     position: 4,
-                                    name: product.machineryType.title,
-                                    item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType.slug.current}`,
+                                    name: product.machineryType!.title,
+                                    item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType!.slug.current}`,
                                 },
                                 {
                                     "@type": "ListItem",
                                     position: 5,
-                                    name: product.machineryBrand.name,
-                                    item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType.slug.current}/${product.machineryBrand.slug.current}`,
+                                    name: product.machineryBrand!.name,
+                                    item: `https://shipsparesworldwide.com/categories/machinery/${product.machineryType!.slug.current}/${product.machineryBrand!.slug.current}`,
                                 },
                                 {
                                     "@type": "ListItem",
@@ -351,7 +388,8 @@ export default async function ProductDetailPage({
             <>
                 <ProductPage
                     product={product}
-                    subItemSlug={subItemSlug}
+                    answer={answer}
+                    faqs={faqs}
                 />
 
                 <CTA />

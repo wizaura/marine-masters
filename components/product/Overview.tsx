@@ -1,42 +1,32 @@
 import { PortableText } from "@portabletext/react";
+import type { PortableTextBlock, PortableTextComponents } from "@portabletext/react";
+import type { Product } from "@/lib/product/types";
+import Section from "./Section";
 
-export default function ProductOverview({
-    product,
-}: {
-    product: any;
-}) {
+const components: PortableTextComponents = {
+    block: {
+        h3: ({ children }) => (
+            <h3 className="pt-4 text-xl font-semibold text-neutral-950">{children}</h3>
+        ),
+    },
+    list: {
+        bullet: ({ children }) => (
+            <ul className="list-disc space-y-2 pl-6">{children}</ul>
+        ),
+    },
+};
+
+export default function ProductOverview({ product }: { product: Product }) {
+    if (!Array.isArray(product.description) || !product.description.length) return null;
+
     return (
-        <section className="pb-12">
-            <div className="mx-auto max-w-5xl">
-
-                <h2
-                    className="
-                        text-2xl
-                        font-bold
-                        lg:text-4xl
-                    "
-                >
-                    About <span className="text-orange-400">{product.title}</span>
-                </h2>
-
-                <div
-                    className="
-                        prose
-                        prose-lg
-                        text-md
-                        md:text-lg
-                        mt-10
-                        max-w-none
-                    "
-                >
-                    <PortableText
-                        value={
-                            product.description
-                        }
-                    />
-                </div>
-
+        <Section title={`About the ${product.title}`}>
+            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-8 text-neutral-700">
+                <PortableText
+                    value={product.description as PortableTextBlock[]}
+                    components={components}
+                />
             </div>
-        </section>
+        </Section>
     );
 }

@@ -1,18 +1,22 @@
+import type { Product } from "@/lib/product/types";
+import type { Faq } from "@/lib/product/content";
 import ProductHero from "./Hero";
 import ProductDetails from "./Details";
 
 export default function ProductPage({
     product,
-    subItemSlug,
+    answer,
+    faqs,
 }: {
-    product: any;
-    subItemSlug: string;
+    product: Product;
+    answer: string;
+    faqs: Faq[];
 }) {
     return (
         <>
-            <ProductHero product={product} />
+            <ProductHero product={product} answer={answer} />
 
-            <ProductDetails product={product} subItemSlug={subItemSlug} />
+            <ProductDetails product={product} faqs={faqs} />
         </>
     );
 }

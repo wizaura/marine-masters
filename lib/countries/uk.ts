@@ -1,392 +1,65 @@
-import { allRegions } from "../regions/all-regions";
+import type { Location } from "@/lib/locations/types";
 
-export const uk = {
+export const uk: Location = {
     slug: "uk",
-
     name: "United Kingdom",
-
-    flag: "🇬🇧",
-
-    metaTitle:
-        "Marine Spare Parts Supplier in UK | Ship Engine & Machinery Parts",
-
+    inText: "the UK",
+    kind: "Country",
+    metaTitle: "Marine Spare Parts Supplier in UK | Ship Engine & Machinery Parts",
     metaDescription:
-        "Marine Masters supplies marine spare parts, marine engine parts, ship machinery, turbocharger parts, pump spares and OEM marine components to vessels, shipyards and marine service companies across the UK.",
-
+        "Marine spare parts for ships in the UK: Southampton, Felixstowe, Immingham, Tyne and more, with UK duty relief for ship work explained. Request a quote.",
     hero: {
-        title:
-            "Marine Spare Parts Supplier in the UK",
-
+        title: "Marine Spare Parts Supplier in UK",
         description:
-            "Source marine engine spare parts, ship machinery, turbocharger components, pump spares and other marine equipment for vessels operating in the UK. Send your manufacturer, model or part number to Marine Masters for a quotation.",
-
-        primaryCta: "Request a Quote",
-
-        secondaryCta: "Browse Marine Spare Parts",
+            "Engine and machinery spare parts for cargo ships, ferries, offshore vessels and workboats around the UK coast.",
     },
-
-    rfq: {
-        title:
-            "Request Marine Spare Parts for the UK",
-
-        description:
-            "Send your part number, manufacturer, engine model, quantity and delivery location. Our team will review your requirement and provide a quotation.",
-
-        fields: [
-            "Manufacturer / Brand",
-            "Engine / Machinery Model",
-            "Part Number",
-            "Quantity",
-            "Delivery Port / Location",
-            "Photo or Drawing",
-        ],
-
-        button:
-            "Send RFQ",
-    },
-
     overview: [
-        "Marine Masters supplies marine spare parts and ship machinery to ship owners, ship managers, shipyards, marine service companies and procurement teams sourcing equipment for vessels operating in the United Kingdom.",
-
-        "Our sourcing range covers marine engine spare parts, auxiliary engine components, turbocharger spare parts, marine pump components, separator spares, air compressor parts, fuel injection components, cylinder liners, piston rings, bearings, crankshafts and other critical engine and machinery components.",
-
-        "For quotation requests, customers can provide the manufacturer, engine or machinery model, part number, required quantity and delivery location. This allows our team to identify the required component and prepare a commercial quotation.",
-
-        "Marine Masters supports planned maintenance, vessel repairs, dry-dock requirements and urgent spare-parts procurement with international sourcing and delivery from India to customers in the UK.",
+        "The UK left the EU customs system, so spares delivered here are cleared separately from those sent to Rotterdam or Antwerp. If your ship calls at both, choosing the right port can save a second customs entry.",
+        "UK demand is mixed: container ships in the south, bulk and ro-ro on the Humber, ferries at Dover, and offshore energy vessels in the North Sea. Each has a different window for delivery.",
     ],
-
-    commercialProducts: [
-        {
-            name: "Marine Engine Spare Parts",
-            description:
-                "Main and auxiliary engine components for commercial vessel maintenance and overhaul requirements.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Turbocharger Spare Parts",
-            description:
-                "Turbocharger components and replacement parts for marine engine applications.",
-            href: "/categories/machinery/turbocharger",
-        },
-        {
-            name: "Marine Pump Spare Parts",
-            description:
-                "Pump components and spare parts for marine and shipboard pumping systems.",
-            href: "/categories/machinery/pumps",
-        },
-        {
-            name: "Marine Oil Purifier Spare Parts",
-            description:
-                "Marine oil purifier equipment and spare parts for fuel and lubricating oil purification systems.",
-            href: "/categories/machinery/oil-purifier",
-        },
-        {
-            name: "Marine Air Compressor Spare Parts",
-            description:
-                "Components and spare parts for marine air compressor systems.",
-            href: "/categories/machinery/air-compressors",
-        },
-        {
-            name: "Marine Fuel Injection Parts",
-            description:
-                "Fuel injection components including nozzles and related engine parts.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Crankshafts",
-            description:
-                "Crankshaft sourcing for marine diesel engines and engine overhaul requirements.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Cylinder Liners",
-            description:
-                "Cylinder liners and related engine components for marine diesel engines.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Piston Rings",
-            description:
-                "Piston rings and related components for marine engine maintenance.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Engine Bearings",
-            description:
-                "Engine bearing components for marine diesel engine maintenance and overhaul.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Exhaust Valve Parts",
-            description:
-                "Exhaust valve components and related marine engine spare parts.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Engine Overhaul Kits",
-            description:
-                "Engine overhaul components for scheduled maintenance and major engine work.",
-            href: "/categories/engine-parts",
-        },
+    delivery: [
+        { situation: "Container ship at Felixstowe or Southampton", advice: "Book around the berth window and allow time for port security checks." },
+        { situation: "Ferry on a fixed route", advice: "Deliver to the operator's engineering store, so parts are ready for the overnight stop." },
+        { situation: "North Sea offshore vessel", advice: "Send parts to the base port, such as Aberdeen or the Tyne, before the crew change." },
+        { situation: "Ship calling at the UK and the EU", advice: "Pick one side for delivery. Moving spares across the Channel afterwards means another customs process." },
     ],
-
-    industries: [
-        "Commercial Shipping",
-        "Container Shipping",
-        "Bulk Carriers",
-        "Tankers",
-        "Ship Management",
-        "Shipyards",
-        "Ship Repair & Dry Dock",
-        "Marine Service Companies",
-        "Offshore Operations",
-        "Offshore Wind",
-        "Ferry Operators",
-        "Port Operations",
-        "Cruise & Passenger Vessels",
-        "Fishing Vessels",
-        "Marine Engineering",
-    ],
-
-    ports: [
-        {
-            name: "Port of London",
-            description:
-                "Marine engine spare parts, ship machinery and technical components for vessels operating through London and the River Thames.",
-        },
-        {
-            name: "Port of Southampton",
-            description:
-                "Ship spare parts and marine machinery sourcing for commercial vessels, passenger ships and port operations.",
-        },
-        {
-            name: "Port of Felixstowe",
-            description:
-                "Marine engine parts, machinery components and spare-parts sourcing for container shipping and vessel operations.",
-        },
-        {
-            name: "Port of Liverpool",
-            description:
-                "Marine spare parts and engine components for vessels, ship repair and maritime service operations.",
-        },
-        {
-            name: "Port of Immingham",
-            description:
-                "Marine machinery and ship spare parts sourcing for commercial shipping and industrial maritime requirements.",
-        },
-        {
-            name: "Port of Tyne",
-            description:
-                "Marine engine components, ship machinery and spare parts for vessel maintenance and marine engineering operations.",
-        },
-        {
-            name: "Port of Dover",
-            description:
-                "Marine spare parts and machinery sourcing for ferry, commercial and passenger vessel requirements.",
-        },
-        {
-            name: "Port of Hull",
-            description:
-                "Marine engine parts and ship machinery sourcing for vessels, shipyards and offshore-related operations.",
-        },
-    ],
-
-    engineBrands: [
-        {
-            name: "MAN B&W 2-Stroke",
-            href: "/categories/engine-parts/man-bw-2-stroke",
-        },
-        {
-            name: "MAN B&W 4-Stroke",
-            href: "/categories/engine-parts/man-bw-4-stroke",
-        },
-        {
-            name: "Wärtsilä",
-            href: "/categories/engine-parts/wartsila",
-        },
-        {
-            name: "Sulzer",
-            href: "/categories/engine-parts/sulzer",
-        },
-        {
-            name: "Yanmar",
-            href: "/categories/engine-parts/yanmar",
-        },
-        {
-            name: "Mitsubishi",
-            href: "/categories/engine-parts/mitsubishi",
-        },
-        {
-            name: "Daihatsu",
-            href: "/categories/engine-parts/daihatsu",
-        },
-        {
-            name: "Bergen",
-            href: "/categories/engine-parts/bergen",
-        },
-    ],
-
-    machineryBrands: [
-        {
-            name: "ABB",
-            href: "/categories/machinery/turbocharger/abb",
-        },
-        {
-            name: "Mitsubishi MET",
-            href: "/categories/machinery/turbocharger/mitsubishi-met",
-        },
-        {
-            name: "IHI",
-            href: "/categories/machinery/turbocharger/ihi",
-        },
-        {
-            name: "HOLSET",
-            href: "/categories/machinery/turbocharger/holset",
-        },
-        {
-            name: "KBB",
-            href: "/categories/machinery/turbocharger/kbb",
-        },
-        {
-            name: "Napier",
-            href: "/categories/machinery/turbocharger/napier",
-        },
-        {
-            name: "Allweiler",
-            href: "/categories/machinery/pumps/allweiler",
-        },
-        {
-            name: "DESMI",
-            href: "/categories/machinery/pumps/desmi",
-        },
-        {
-            name: "Grundfos",
-            href: "/categories/machinery/pumps/grundfos",
-        },
-        {
-            name: "IMO",
-            href: "/categories/machinery/pumps/imo",
-        },
-        {
-            name: "KSB",
-            href: "/categories/machinery/pumps/ksb",
-        },
-        {
-            name: "Alfa Laval",
-            href: "/categories/machinery/pumps/alfa-laval-pumps",
-        },
-        {
-            name: "Hamworthy",
-            href: "/categories/machinery/pumps/hamworthy-pumps",
-        },
-        {
-            name: "Shinko",
-            href: "/categories/machinery/pumps/shinko",
-        },
-        {
-            name: "Sulzer Pumps",
-            href: "/categories/machinery/pumps/sulzer",
-        },
-    ],
-
-    whyChooseUs: [
-        "Marine spare parts sourcing from India",
-        "Marine engine and machinery parts",
-        "Manufacturer and part-number identification",
-        "OEM and genuine marine components where available",
-        "Support for planned maintenance and dry-dock requirements",
-        "Emergency spare-parts sourcing",
-        "Competitive RFQ-based quotations",
-        "Worldwide export logistics",
-    ],
-
-    logistics: [
-        "Air freight",
-        "Express courier",
-        "Sea freight",
-        "Emergency spare-parts delivery",
-        "Dry-dock spare-parts packages",
-        "Export documentation support",
-        "Delivery to UK ports and locations",
-    ],
-
-    commercialUseCases: [
-        {
-            title: "Vessel Maintenance",
-            description:
-                "Source marine engine and machinery spare parts for scheduled vessel maintenance.",
-        },
-        {
-            title: "Dry Dock Requirements",
-            description:
-                "Request engine components, machinery parts and overhaul components for dry-dock projects.",
-        },
-        {
-            title: "Emergency Spare Parts",
-            description:
-                "Submit urgent marine spare-parts requirements with the vessel and delivery location.",
-        },
-        {
-            title: "Shipyard Procurement",
-            description:
-                "Source marine engine parts and ship machinery for repair and refurbishment projects.",
-        },
-        {
-            title: "Fleet Procurement",
-            description:
-                "Support recurring spare-parts requirements for vessel fleets and marine operators.",
-        },
-    ],
-
-    faqs: [
-        {
-            question:
-                "Do you supply marine spare parts to the UK?",
-            answer:
-                "Yes. Marine Masters supplies marine spare parts, marine engine components, ship machinery and related marine equipment to customers in the United Kingdom.",
-        },
-        {
-            question:
-                "Can I request a marine spare part by part number?",
-            answer:
-                "Yes. Send the manufacturer, part number, engine or machinery model, quantity and available photographs or drawings with your RFQ so the requirement can be reviewed.",
-        },
-        {
-            question:
-                "What marine engine spare parts can you supply to the UK?",
-            answer:
-                "Our sourcing range includes engine components such as crankshafts, cylinder liners, piston rings, bearings, fuel injection components, exhaust valve parts and engine overhaul components, subject to availability and specification.",
-        },
-        {
-            question:
-                "Do you supply marine pump and turbocharger spare parts?",
-            answer:
-                "Yes. Marine Masters sources marine pump spare parts and turbocharger components from manufacturers and machinery categories covered by its marine spare-parts portfolio.",
-        },
-        {
-            question:
-                "Can you deliver marine spare parts to UK ports?",
-            answer:
-                "Marine Masters supports international logistics and can arrange delivery according to the customer's required destination and shipment requirements.",
-        },
-        {
-            question:
-                "What information should I provide for a quotation?",
-            answer:
-                "For a faster quotation, provide the manufacturer, engine or machinery model, serial number where available, part number, quantity, photographs or drawings and the required delivery location.",
-        },
-    ],
-
-    regions: allRegions,
-
-    cta: {
-        heading:
-            "Need Marine Spare Parts in the UK?",
-
-        description:
-            "Send your marine engine, ship machinery or spare-parts requirement to Marine Masters. Provide the part number, manufacturer, model and delivery location and request a quotation.",
-
-        button:
-            "Request a Quote",
+    customs: {
+        points: [
+            "UK authorised use relief can remove customs duty on goods that will be fitted to eligible ships, including spares kept on board for future repairs.",
+            "You must be established in the UK and authorised to use it. For spares, the relief is complete once the parts are received on board.",
+            "VAT has its own rules. Some parts for qualifying ships can be relieved, but a duty relief does not cover VAT automatically.",
+            "The India–UK trade agreement (CETA) came into force on 15 July 2026. Parts of Indian origin may qualify for a lower duty with proof of origin.",
+        ],
+        sources: [
+            { label: "GOV.UK: authorised use for ship work", href: "https://www.gov.uk/guidance/authorised-use-end-use/ship-work" },
+            { label: "India Briefing: trade agreement tracker", href: "https://www.india-briefing.com/news/india-fta-tracker-2026-updates-42864.html/" },
+        ],
     },
+    ports: [
+        { name: "Southampton", description: "A deep-water port on the south coast for cruise ships, containers and car carriers." },
+        { name: "Felixstowe", description: "The UK's busiest container port, on the Suffolk coast." },
+        { name: "London", description: "Terminals along the Thames, including Tilbury and London Gateway." },
+        { name: "Immingham", description: "A large bulk, energy and ro-ro port on the Humber." },
+        { name: "Hull", description: "A Humber port with ferry services, general cargo and offshore wind work." },
+        { name: "Liverpool", description: "The main container port on the west coast, with links to Ireland." },
+        { name: "Tyne", description: "A north-east port with an engineering history and offshore energy work." },
+        { name: "Dover", description: "The busiest ferry port for crossings to France." },
+    ],
+    parts: [
+        { label: "Bergen engine parts", href: "/categories/engine-parts/bergen", reason: "Bergen engines are found on ferries and offshore vessels in northern Europe." },
+        { label: "Wärtsilä engine parts", href: "/categories/engine-parts/wartsila", reason: "Wärtsilä four-stroke engines are common on ferries and offshore ships." },
+        { label: "Azimuth thruster parts", href: "/categories/machinery/azimuth-thrusters", reason: "Offshore vessels and ferries depend on thrusters for manoeuvring." },
+        { label: "Governor parts", href: "/categories/machinery/governor", reason: "Regulateurs Europa governors have British roots and are still in service on many engines." },
+    ],
+    faqs: [
+        { question: "Is there duty relief on ship spares imported into the UK?", answer: "Yes, authorised use can relieve customs duty on parts for eligible ships, including spares carried for later use. You need to be established in the UK and hold an authorisation from HMRC." },
+        { question: "Does the India–UK trade deal apply to ship spares?", answer: "It can apply to parts that count as Indian origin under the agreement, with proof of origin. A part made in Japan or Germany does not qualify because it ships from India." },
+        { question: "Can you deliver to offshore support vessels?", answer: "Yes. Send the base port, crew change date and any weight limit. Parts should reach the operator's store before the vessel returns." },
+        { question: "Should I take delivery in the UK or the Netherlands?", answer: "Choose the port where the ship stays longer and where your importer is set up. The two are separate customs areas, so moving parts between them later adds paperwork." },
+    ],
+    related: [
+        { label: "Europe", href: "/regions/europe" },
+        { label: "Germany", href: "/countries/germany" },
+        { label: "Greece", href: "/countries/greece" },
+    ],
 };

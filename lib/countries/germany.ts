@@ -1,389 +1,64 @@
-import { allRegions } from "../regions/all-regions";
+import type { Location } from "@/lib/locations/types";
 
-export const germany = {
+export const germany: Location = {
     slug: "germany",
-
     name: "Germany",
-
-    flag: "🇩🇪",
-
-    metaTitle:
-        "Marine Spare Parts Supplier in Germany | Ship Engine & Machinery Parts",
-
+    inText: "Germany",
+    kind: "Country",
+    metaTitle: "Marine Spare Parts Supplier in Germany | Ship Engine & Machinery Parts",
     metaDescription:
-        "Marine Masters supplies marine spare parts, marine engine parts, ship machinery, turbocharger parts, pump spares and OEM marine components to vessels, shipyards and marine service companies across Germany.",
-
+        "Marine spare parts for ships in Germany: Hamburg, Bremerhaven, Kiel, Rostock and more, with EU duty relief and customs notes. Request a quote.",
     hero: {
-        title:
-            "Marine Spare Parts Supplier in Germany",
-
+        title: "Marine Spare Parts Supplier in Germany",
         description:
-            "Source marine engine spare parts, ship machinery, turbocharger components, pump spares and other marine equipment for vessels operating in Germany. Send your manufacturer, model or part number to Marine Masters for a quotation.",
-
-        primaryCta: "Request a Quote",
-
-        secondaryCta: "Browse Marine Spare Parts",
+            "Spare parts for seagoing ships, ferries and offshore wind vessels on Germany's North Sea and Baltic coasts, and for fleets managed from Hamburg.",
     },
-
-    rfq: {
-        title:
-            "Request Marine Spare Parts for Germany",
-
-        description:
-            "Send your part number, manufacturer, engine model, quantity and delivery location. Our team will review your requirement and provide a quotation.",
-
-        fields: [
-            "Manufacturer / Brand",
-            "Engine / Machinery Model",
-            "Part Number",
-            "Quantity",
-            "Delivery Port / Location",
-            "Photo or Drawing",
-        ],
-
-        button:
-            "Send RFQ",
-    },
-
     overview: [
-        "Marine Masters supplies marine spare parts and ship machinery to ship owners, ship managers, shipyards, marine service companies and procurement teams sourcing equipment for vessels operating in Germany.",
-
-        "Our sourcing range covers marine engine spare parts, auxiliary engine components, turbocharger spare parts, marine pump components, separator spares, air compressor parts, fuel injection components, cylinder liners, piston rings, bearings, crankshafts and other critical engine and machinery components.",
-
-        "For quotation requests, customers can provide the manufacturer, engine or machinery model, part number, required quantity and delivery location. This allows our team to identify the required component and prepare a commercial quotation.",
-
-        "Marine Masters supports planned maintenance, vessel repairs, dry-dock requirements and urgent spare-parts procurement with international sourcing and delivery from India to customers in Germany.",
+        "Germany's ports sit on two seas joined by the Kiel Canal. A ship can be in Hamburg one day and the Baltic the next, so it helps to plan delivery around the canal transit as well as the port call.",
+        "The country is also home to well-known four-stroke engine makers. MAN's marine engine business, renamed Everllence in 2025, is based in Augsburg, and MaK engines were developed in Kiel. Their engines power ships far beyond Germany.",
     ],
-
-    commercialProducts: [
-        {
-            name: "Marine Engine Spare Parts",
-            description:
-                "Main and auxiliary engine components for commercial vessel maintenance and overhaul requirements.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Turbocharger Spare Parts",
-            description:
-                "Turbocharger components and replacement parts for marine engine applications.",
-            href: "/categories/machinery/turbocharger",
-        },
-        {
-            name: "Marine Pump Spare Parts",
-            description:
-                "Pump components and spare parts for marine and shipboard pumping systems.",
-            href: "/categories/machinery/pumps",
-        },
-        {
-            name: "Marine Oil Purifier Spare Parts",
-            description:
-                "Marine oil purifier equipment and spare parts for fuel and lubricating oil purification systems.",
-            href: "/categories/machinery/oil-purifier",
-        },
-        {
-            name: "Marine Air Compressor Spare Parts",
-            description:
-                "Components and spare parts for marine air compressor systems.",
-            href: "/categories/machinery/air-compressors",
-        },
-        {
-            name: "Marine Fuel Injection Parts",
-            description:
-                "Fuel injection components including nozzles and related engine parts.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Crankshafts",
-            description:
-                "Crankshaft sourcing for marine diesel engines and engine overhaul requirements.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Cylinder Liners",
-            description:
-                "Cylinder liners and related engine components for marine diesel engines.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Piston Rings",
-            description:
-                "Piston rings and related components for marine engine maintenance.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Engine Bearings",
-            description:
-                "Engine bearing components for marine diesel engine maintenance and overhaul.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Exhaust Valve Parts",
-            description:
-                "Exhaust valve components and related marine engine spare parts.",
-            href: "/categories/engine-parts",
-        },
-        {
-            name: "Marine Engine Overhaul Kits",
-            description:
-                "Engine overhaul components for scheduled maintenance and major engine work.",
-            href: "/categories/engine-parts",
-        },
+    delivery: [
+        { situation: "Container ship in Hamburg", advice: "The port lies well up the River Elbe. Share the terminal and berth time, as stays are planned closely." },
+        { situation: "Passing through the Kiel Canal", advice: "Ask your agent about delivery at the Brunsbüttel or Kiel-Holtenau locks. Only small packages are practical." },
+        { situation: "Offshore wind vessel", advice: "Deliver to the operator's base in Cuxhaven, Emden or another service port before the next crew change." },
+        { situation: "Fleet managed from Germany, ship elsewhere", advice: "Invoice the German office and ship directly to the vessel's next port." },
     ],
-
-    industries: [
-        "Commercial Shipping",
-        "Container Shipping",
-        "Bulk Carriers",
-        "Tankers",
-        "Ship Management",
-        "Shipyards",
-        "Ship Repair & Dry Dock",
-        "Marine Service Companies",
-        "Offshore Operations",
-        "Offshore Wind",
-        "Ferry Operators",
-        "Port Operations",
-    ],
-
-    ports: [
-        {
-            name: "Port of Hamburg",
-            description:
-                "Marine engine spare parts, ship machinery and technical components for vessels calling at Hamburg.",
-        },
-        {
-            name: "Port of Bremerhaven",
-            description:
-                "Ship spare parts and marine machinery sourcing for vessel maintenance and port requirements.",
-        },
-        {
-            name: "Port of Wilhelmshaven",
-            description:
-                "Marine engine parts, machinery components and urgent spare-parts sourcing.",
-        },
-        {
-            name: "Port of Kiel",
-            description:
-                "Marine spare parts and engine components for vessels and marine service operations.",
-        },
-        {
-            name: "Port of Rostock",
-            description:
-                "Marine machinery and ship spare parts sourcing for vessels operating in Northern Germany.",
-        },
-        {
-            name: "Port of Lübeck",
-            description:
-                "Marine engine parts and ship machinery sourcing for vessel maintenance requirements.",
-        },
-        {
-            name: "Port of Cuxhaven",
-            description:
-                "Marine spare parts and machinery sourcing for commercial and offshore vessel requirements.",
-        },
-        {
-            name: "Port of Emden",
-            description:
-                "Marine engine components, machinery parts and ship spares for vessel operations.",
-        },
-    ],
-
-    engineBrands: [
-        {
-            name: "MAN B&W 2-Stroke",
-            href: "/categories/engine-parts/man-bw-2-stroke",
-        },
-        {
-            name: "MAN B&W 4-Stroke",
-            href: "/categories/engine-parts/man-bw-4-stroke",
-        },
-        {
-            name: "Wärtsilä",
-            href: "/categories/engine-parts/wartsila",
-        },
-        {
-            name: "Sulzer",
-            href: "/categories/engine-parts/sulzer",
-        },
-        {
-            name: "Yanmar",
-            href: "/categories/engine-parts/yanmar",
-        },
-        {
-            name: "Mitsubishi",
-            href: "/categories/engine-parts/mitsubishi",
-        },
-        {
-            name: "Daihatsu",
-            href: "/categories/engine-parts/daihatsu",
-        },
-        {
-            name: "Bergen",
-            href: "/categories/engine-parts/bergen",
-        },
-    ],
-
-    machineryBrands: [
-        {
-            name: "ABB",
-            href: "/categories/machinery/turbocharger/abb",
-        },
-        {
-            name: "Mitsubishi MET",
-            href: "/categories/machinery/turbocharger/mitsubishi-met",
-        },
-        {
-            name: "IHI",
-            href: "/categories/machinery/turbocharger/ihi",
-        },
-        {
-            name: "HOLSET",
-            href: "/categories/machinery/turbocharger/holset",
-        },
-        {
-            name: "KBB",
-            href: "/categories/machinery/turbocharger/kbb",
-        },
-        {
-            name: "Napier",
-            href: "/categories/machinery/turbocharger/napier",
-        },
-        {
-            name: "Allweiler",
-            href: "/categories/machinery/pumps/allweiler",
-        },
-        {
-            name: "DESMI",
-            href: "/categories/machinery/pumps/desmi",
-        },
-        {
-            name: "Grundfos",
-            href: "/categories/machinery/pumps/grundfos",
-        },
-        {
-            name: "IMO",
-            href: "/categories/machinery/pumps/imo",
-        },
-        {
-            name: "KSB",
-            href: "/categories/machinery/pumps/ksb",
-        },
-        {
-            name: "Alfa Laval",
-            href: "/categories/machinery/pumps/alfa-laval-pumps",
-        },
-        {
-            name: "Hamworthy",
-            href: "/categories/machinery/pumps/hamworthy-pumps",
-        },
-        {
-            name: "Shinko",
-            href: "/categories/machinery/pumps/shinko",
-        },
-        {
-            name: "Sulzer Pumps",
-            href: "/categories/machinery/pumps/sulzer",
-        },
-    ],
-
-    whyChooseUs: [
-        "Marine spare parts sourcing from India",
-        "Marine engine and machinery parts",
-        "Manufacturer and part-number identification",
-        "OEM and genuine marine components where available",
-        "Support for planned maintenance and dry-dock requirements",
-        "Emergency spare-parts sourcing",
-        "Competitive RFQ-based quotations",
-        "Worldwide export logistics",
-    ],
-
-    logistics: [
-        "Air freight",
-        "Express courier",
-        "Sea freight",
-        "Emergency spare-parts delivery",
-        "Dry-dock spare-parts packages",
-        "Export documentation support",
-        "Delivery to German ports and locations",
-    ],
-
-    commercialUseCases: [
-        {
-            title: "Vessel Maintenance",
-            description:
-                "Source marine engine and machinery spare parts for scheduled vessel maintenance.",
-        },
-        {
-            title: "Dry Dock Requirements",
-            description:
-                "Request engine components, machinery parts and overhaul components for dry-dock projects.",
-        },
-        {
-            title: "Emergency Spare Parts",
-            description:
-                "Submit urgent marine spare-parts requirements with the vessel and delivery location.",
-        },
-        {
-            title: "Shipyard Procurement",
-            description:
-                "Source marine engine parts and ship machinery for repair and refurbishment projects.",
-        },
-        {
-            title: "Fleet Procurement",
-            description:
-                "Support recurring spare-parts requirements for vessel fleets and marine operators.",
-        },
-    ],
-    
-    faqs: [
-        {
-            question:
-                "Do you supply marine spare parts to Germany?",
-            answer:
-                "Yes. Marine Masters supplies marine spare parts, marine engine components, ship machinery and related marine equipment to customers in Germany.",
-        },
-        {
-            question:
-                "Can I request a marine spare part by part number?",
-            answer:
-                "Yes. Send the manufacturer, part number, engine or machinery model, quantity and available photographs or drawings with your RFQ so the requirement can be reviewed.",
-        },
-        {
-            question:
-                "What marine engine spare parts can you supply to Germany?",
-            answer:
-                "Our sourcing range includes engine components such as crankshafts, cylinder liners, piston rings, bearings, fuel injection components, exhaust valve parts and engine overhaul components, subject to availability and specification.",
-        },
-        {
-            question:
-                "Do you supply marine pump and turbocharger spare parts?",
-            answer:
-                "Yes. Marine Masters sources marine pump spare parts and turbocharger components from manufacturers and machinery categories covered by its marine spare-parts portfolio.",
-        },
-        {
-            question:
-                "Can you deliver marine spare parts to German ports?",
-            answer:
-                "Marine Masters supports international logistics and can arrange delivery according to the customer's required destination and shipment requirements.",
-        },
-        {
-            question:
-                "What information should I provide for a quotation?",
-            answer:
-                "For a faster quotation, provide the manufacturer, engine or machinery model, serial number where available, part number, quantity, photographs or drawings and the required delivery location.",
-        },
-    ],
-
-    regions: allRegions,
-
-    cta: {
-        heading:
-            "Need Marine Spare Parts in Germany?",
-
-        description:
-            "Send your marine engine, ship machinery or spare-parts requirement to Marine Masters. Provide the part number, manufacturer, model and delivery location and request a quotation.",
-
-        button:
-            "Request a Quote",
+    customs: {
+        points: [
+            "Parts arriving from outside the EU normally need an import declaration. EU rules allow a lower or zero duty rate under the end-use procedure for listed purposes such as shipbuilding.",
+            "End-use needs an authorisation. The holder must be established in the EU and provide a guarantee, so it suits yards and regular importers more than one-off buyers.",
+            "German rules on ship's supplies apply to ships that can show they are sailing to a foreign port or beyond the coastal area. Ask your agent whether your spares can be handled this way.",
+        ],
+        sources: [
+            { label: "European Commission: end-use procedure", href: "https://taxation-customs.ec.europa.eu/customs-4/customs-procedures-import-and-export/what-importation/specific-use_en" },
+            { label: "German Customs Ordinance, section 27", href: "https://www.gesetze-im-internet.de/zollv/__27.html" },
+        ],
     },
+    ports: [
+        { name: "Hamburg", description: "Germany's largest seaport, with container terminals, repair yards and many ship managers." },
+        { name: "Bremerhaven", description: "A North Sea port known for containers, car carriers and ship repair." },
+        { name: "Wilhelmshaven", description: "A deep-water port with a container terminal, energy imports and a naval base." },
+        { name: "Kiel", description: "A Baltic ferry and cruise port at the eastern end of the Kiel Canal." },
+        { name: "Rostock", description: "A Baltic port for ferries, bulk cargo and offshore industry." },
+        { name: "Lübeck-Travemünde", description: "A ro-ro port linking Germany with Scandinavia and the Baltic states." },
+        { name: "Cuxhaven", description: "A port at the mouth of the Elbe that handles offshore wind components." },
+        { name: "Emden", description: "A car export port near the Dutch border, also serving offshore wind." },
+    ],
+    parts: [
+        { label: "MAN B&W four-stroke parts", href: "/categories/engine-parts/man-bw-4-stroke", reason: "MAN four-stroke parts for propulsion and auxiliary engines, from older L23/30 to larger V-engines." },
+        { label: "Turbocharger parts", href: "/categories/machinery/turbocharger", reason: "KBB and MAN turbochargers are German-made and widely fitted on four-stroke engines." },
+        { label: "Marine pump parts", href: "/categories/machinery/pumps", reason: "Allweiler and KSB are German pump makers found on many ships." },
+        { label: "Oil purifier parts", href: "/categories/machinery/oil-purifier", reason: "GEA Westfalia separators are a common choice for fuel and lube oil." },
+    ],
+    faqs: [
+        { question: "Is there duty relief for ship parts imported into Germany?", answer: "There can be. The EU end-use procedure allows a reduced or zero duty rate for listed uses such as shipbuilding. It needs an authorisation, an EU-based holder and a guarantee." },
+        { question: "Can you deliver to a ship in the Kiel Canal?", answer: "Small packages can sometimes be handed over at the locks through the ship's agent. Larger parts should go to Hamburg, Kiel or the next port." },
+        { question: "Do you supply parts for German marine equipment?", answer: "Yes. We source parts for MAN four-stroke engines, KBB turbochargers, Allweiler and KSB pumps, Heinzmann governors and GEA Westfalia separators." },
+        { question: "We manage ships from Hamburg. Can you deliver elsewhere?", answer: "Yes. Send one request with each ship's name, next port and ETA. We can quote separate deliveries on one enquiry." },
+    ],
+    related: [
+        { label: "Europe", href: "/regions/europe" },
+        { label: "United Kingdom", href: "/countries/uk" },
+        { label: "Greece", href: "/countries/greece" },
+    ],
 };

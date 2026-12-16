@@ -8,10 +8,12 @@ type FAQ = {
 };
 
 type Props = {
+    country: string;
     faqs: FAQ[];
 };
 
 export default function CountryFAQ({
+    country,
     faqs,
 }: Props) {
     const [open, setOpen] = useState<number | null>(0);
@@ -27,14 +29,8 @@ export default function CountryFAQ({
                     </span>
 
                     <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl">
-                        Frequently Asked Questions
+                        Questions about ship spares in {country}
                     </h2>
-
-                    <p className="mt-5 text-base leading-8 text-neutral-600 sm:text-lg">
-                        Find answers to common questions about marine spare
-                        parts sourcing, quotations, manufacturers, delivery
-                        and procurement.
-                    </p>
                 </div>
 
                 {/* FAQ list */}

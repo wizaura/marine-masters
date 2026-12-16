@@ -237,7 +237,7 @@ export default function ProductRFQ({
                     Request For Quote
                 </p>
 
-                <h3
+                <h2
                     className="
                         mt-3
                         text-3xl
@@ -246,7 +246,7 @@ export default function ProductRFQ({
                     "
                 >
                     Need this part?
-                </h3>
+                </h2>
 
                 <p
                     className="
