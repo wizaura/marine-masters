@@ -250,6 +250,7 @@ export default function BlogList({
                                                 </div> */}
 
                                                 {/* Title */}
+                                                
 
                                                 <h3
                                                     className="
